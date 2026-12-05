@@ -14,7 +14,7 @@ def norm(s): return re.sub(r"[\s\-‧・．.()（）ⅠⅡI]", "", s or "").lowe
 raw = json.load(open("data/communities_raw.json", encoding="utf-8"))
 try: coords = json.load(open("data/coords.json", encoding="utf-8"))
 except Exception: coords = {}
-todo = [c for c in raw if c["id"] not in coords]
+todo = [c for c in raw if c["id"] not in coords or coords[c["id"]][2] == "road"]
 print("to geocode:", len(todo))
 named = {}
 if todo:
@@ -26,6 +26,29 @@ if todo:
             if lat and lon: named.setdefault(norm(e["tags"]["name"]), (lat, lon))
         print("named places:", len(named))
     except Exception as ex: print("overpass failed:", ex)
+FW = str.maketrans("０１２３４５６７８９臺", "0123456789台")
+addr = {}
+if todo:
+    q2 = f'[out:json][timeout:120];nwr["addr:housenumber"]["addr:street"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});out center;'
+    try:
+        res = get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q2}).encode())
+        for e in res.get("elements", []):
+            t = e["tags"]; lat = e.get("lat") or e.get("center", {}).get("lat"); lon = e.get("lon") or e.get("center", {}).get("lon")
+            m = re.match(r"(\d+)", t["addr:housenumber"].translate(FW))
+            if lat and lon and m:
+                addr.setdefault(t["addr:street"].translate(FW), {})[int(m.group(1))] = (lat, lon)
+        print("address points:", sum(len(v) for v in addr.values()), "streets:", len(addr))
+    except Exception as ex: print("overpass address failed:", ex)
+def by_number(a):
+    a = a.translate(FW).replace("西屯區", "")
+    m = re.match(r"(.+?(?:路|街|大道)(?:[一二三四五六七八九]段)?)(?:(\d+)巷)?.*?(\d+)(?:之\d+)?號", a)
+    if not m: return None
+    street, lane, num = m.group(1), m.group(2), int(m.group(3))
+    if lane: num = int(lane)  # a lane off the main road: use the lane number as the position on the road
+    pts = addr.get(street)
+    if not pts: return None
+    best = min(pts, key=lambda n: (abs(n - num), n % 2 != num % 2))
+    return pts[best] if abs(best - num) <= 40 else None
 def nominatim(q):
     time.sleep(1.1)
     p = {"q": q, "format": "json", "limit": 1, "countrycodes": "tw",
@@ -39,7 +62,7 @@ for c in todo:
     hit, how = named.get(norm(c["n"])), "name"
     first = c["a"].split(",")[0]
     if not hit and re.search(r"\d+號", first):
-        hit, how = nominatim("台中市" + re.sub(r"之\d+", "", first)), "address"
+        hit, how = by_number(first), "address"
     if not hit:
         road = re.match(r"(西屯區[^\d,巷弄號]+)", first)
         if road: hit, how = nominatim("台中市" + road.group(1)), "road"

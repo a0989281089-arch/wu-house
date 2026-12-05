@@ -25,7 +25,7 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding
 .brand img{height:28px;border-radius:6px}
 nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
 nav a.on{color:var(--red);border-bottom:3px solid var(--red)}
-@media(max-width:640px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none}}
+@media(max-width:640px){.brand img{height:22px}.brand{font-size:16px;gap:6px}.brand .note{display:none}header .btn{min-height:38px;padding:0 14px}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none}}
 .intro{padding:34px 0 14px}
 .intro h1{font-size:clamp(30px,4.6vw,46px)}
 .intro p{color:var(--mute);max-width:70ch;margin:10px 0 0}
@@ -70,8 +70,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;color:var(
 
 <main class="wrap">
   <section class="intro">
-    <h1>西屯・中科 社區行情地圖</h1>
-    <p>整理西屯區成交最熱門的 200 個社區,包含逢甲、中科、國安一路、世貿、水湳和七期。點地圖上的圓點或下方清單,可以看屋齡、樓層、戶數、成交單價和目前在售物件數;點社區名稱可到信義官網看完整實價登錄。</p>
+    <h1>中科・西屯 社區行情地圖</h1>
+    <p>先帶你看中科商圈。整理西屯區成交最熱門的 200 個社區,包含逢甲、中科、國安一路、世貿、水湳和七期。點地圖上的圓點或下方清單,可以看屋齡、樓層、戶數、成交單價和目前在售物件數;點社區名稱可到信義官網看完整實價登錄。想看其他商圈,點上方的區域按鈕切換。</p>
     <div class="counts" id="counts"></div>
   </section>
 
@@ -84,8 +84,8 @@ footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;color:var(
 
   <div id="map" role="region" aria-label="社區地圖"></div>
   <div class="legend">
-    <span><i style="background:var(--new)"></i>新成屋(5 年內)</span>
-    <span><i style="background:var(--mid)"></i>輕屋齡(6–20 年)</span>
+    <span><i style="background:var(--new)"></i>新成屋(10 年內)</span>
+    <span><i style="background:var(--mid)"></i>輕屋齡(11–20 年)</span>
     <span><i style="background:var(--old)"></i>中古屋(20 年以上)</span>
     <span>圓點越大,目前在售物件越多</span>
   </div>
@@ -117,14 +117,16 @@ const AREA_RULES=[
   ['水湳',['漢翔','啟航','中康','經貿','中平','敦化','文心路四段','大鵬','中清','皇城']],
 ];
 const area=a=>{for(const [n,k] of AREA_RULES) if(k.some(x=>a.includes(x))) return n; return '西屯其他'};
-const ageBand=y=>y==null?'未知':y<=5?'新成屋':y<=20?'輕屋齡':'中古屋';
+const ageBand=y=>y==null?'未知':y<=10?'新成屋':y<=20?'輕屋齡':'中古屋';
 const COL={'新成屋':'#00a05a','輕屋齡':'#c58a1b','中古屋':'#5b6b82','未知':'#9aa5b1'};
 const AREAS=['全部','逢甲','中科','國安一路','世貿','水湳','七期','西屯其他'],AGES=['全部','新成屋','輕屋齡','中古屋'];
-let all=[],fa='全部',fg='全部',shown=40,markers={};
-const map=L.map('map',{scrollWheelZoom:false}).setView([24.172,120.64],13);
+let all=[],fa='中科',fitDone=false,fg='全部',shown=40,markers={};
+const HAS_MAP=typeof L!=='undefined';let map=null,layer=null;
+if(HAS_MAP){map=L.map('map',{scrollWheelZoom:false}).setView([24.188,120.612],14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-const layer=L.layerGroup().addTo(map);
-map.on('click',()=>map.scrollWheelZoom.enable());
+layer=L.layerGroup().addTo(map);
+map.on('click',()=>map.scrollWheelZoom.enable());}
+else{document.getElementById('map').innerHTML='<p style="padding:20px">地圖暫時無法載入,請先使用下方清單。</p>'}
 const url=c=>'https://www.sinyi.com.tw/communitylist/communityinfo/'+encodeURIComponent(c.id);
 const gmap=c=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台中市'+c.a.split(',')[0]+' '+c.n);
 const popup=c=>`<b>${esc(c.n)}</b><br>${esc(c.area)}・${c.y!=null?'屋齡 '+esc(c.y)+' 年・':''}${esc(c.ty)} ${esc(c.f)}<br>${c.pr?'<b style="color:#e6261f">'+esc(c.pr)+' 萬/坪</b>('+esc(c.per||'近期')+')<br>':''}在售 ${esc(c.s)} 筆${c.prec==='road'?'<br><span style="color:#888">位置為路段概略</span>':''}<br><a href="${esc(url(c))}" target="_blank" rel="noopener">信義官網社區頁</a>・<a href="${esc(gmap(c))}" target="_blank" rel="noopener">Google 地圖</a>`;
@@ -144,11 +146,16 @@ function render(){
     <div class="meta">${esc(c.a.split(',').slice(0,2).join('、'))}${c.lat?'':'(地圖位置查詢中)'}</div></div>
     <div class="price">${c.pr?`<b>${esc(c.pr)}</b> 萬/坪<small>${esc(c.per||'近期')}成交</small>`:'<small>近期無成交單價</small>'}<span class="sale">在售 ${esc(c.s)} 筆</span></div></div>`).join('');
   $('more').hidden=rows.length<=shown;
+  if(!HAS_MAP){lastArea=fa;return}
   layer.clearLayers();markers={};
-  rows.forEach(c=>{if(!c.lat)return;
+  const pts=[];
+  rows.forEach(c=>{if(!c.lat)return;pts.push([c.lat,c.lng]);
     const m=L.circleMarker([c.lat,c.lng],{radius:6+Math.min(c.s,15)*.9,color:'#fff',weight:2,fillColor:COL[c.band],fillOpacity:.88}).bindPopup(popup(c));
     m.addTo(layer);markers[c.id]=m});
+  if(pts.length&&(!fitDone||fa!==lastArea)){map.fitBounds(pts,{padding:[30,30],maxZoom:16});fitDone=true}
+  lastArea=fa;
 }
+let lastArea='';
 $('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('.row');if(!r)return;const m=markers[r.dataset.id];
   if(m){$('map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo(m.getLatLng(),16);setTimeout(()=>m.openPopup(),400)}});
 $('q').addEventListener('input',()=>{shown=40;render()});$('sort').addEventListener('change',render);
@@ -158,6 +165,8 @@ fab.addEventListener('click',()=>$('map').scrollIntoView({behavior:'smooth',bloc
 Promise.all([fetch('data/communities_raw.json').then(r=>r.json()),fetch('data/coords.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/meta.json').then(r=>r.ok?r.json():{}).catch(()=>({}))])
 .then(([raw,co,meta])=>{
   all=raw.map((c,i)=>{const p=co[c.id]||[];return {...c,rank:i,area:area(c.a),band:ageBand(c.y),lat:p[0],lng:p[1],prec:p[2]}});
+  const grp={};all.forEach(c=>{if(c.lat){const k=c.lat.toFixed(5)+','+c.lng.toFixed(5);(grp[k]=grp[k]||[]).push(c)}});
+  Object.values(grp).forEach(g=>{if(g.length<2)return;g.forEach((c,i)=>{const a=2*Math.PI*i/g.length,r=0.00045+0.00012*g.length;c.lat+=r*Math.sin(a);c.lng+=r*Math.cos(a)*1.1;c.prec='road'})});
   const n=k=>all.filter(c=>c.band===k).length;
   $('counts').innerHTML=`<div><b>${all.length}</b>熱門社區</div><div><b>${n('新成屋')}</b><i style="background:${COL['新成屋']}"></i>新成屋</div><div><b>${n('輕屋齡')}</b><i style="background:${COL['輕屋齡']}"></i>輕屋齡</div><div><b>${n('中古屋')}</b><i style="background:${COL['中古屋']}"></i>中古屋</div>`;
   const located=all.filter(c=>c.lat).length;
