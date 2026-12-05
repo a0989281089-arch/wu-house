@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吳國禎 店經理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, direct, numbers-first local agent
+   IDEA: a metro map — Fengjia, CTSP and Shuinan are stations on his line
+   PICTURE: a transit-diagram hero with three coloured lines and stations
+   COLOUR and TYPE: white, metro red/blue/amber/green, black; Figtree 800 + Noto Sans TC
+   LAYOUT: full-width bands, station-dot headings, tools with a big live result */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f4);--mute:light-dark(#56606b,#9ba6b2);--rule:light-dark(#e2e6ea,#262d36);--card:light-dark(#f3f5f7,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a;--line:#06c755}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);display:flex;align-items:center;gap:12px}
+h2 i{flex:none;width:18px;height:18px;border-radius:50%;border:5px solid var(--c,var(--red));background:var(--bg)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 16px/1 inherit;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:none;cursor:pointer}
+.btn.line{background:var(--line);border-color:var(--line);color:#fff}.btn.dark{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.brand{font-weight:900;font-size:18px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo{height:28px;width:auto;border-radius:6px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+header .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:600px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav a{flex:none}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img class="logo" src="logo.png" alt="信義房屋" width="120" height="28">吳國禎<span class="note"> · 店經理</span></a>
+  <nav><a href="#about">關於我</a><a href="#areas">商圈</a><a href="#listings">好案</a><a href="#services">服務</a><a href="#flow">買賣流程</a><a href="#tools">試算工具</a><a href="#join">加入信義</a><a href="#contact">聯絡</a></nav>
+  <a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">加 LINE</a>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{font-weight:700;color:var(--red);margin:0 0 10px}
+.hero h1{font-size:clamp(44px,7vw,76px);line-height:1.02}
+.hero h1 small{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--mute);margin-top:12px}
+.hero .lead{font-size:18px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .fig{min-height:380px;background:var(--card);border-radius:28px}
+.hero svg text{font-family:Figtree,"Noto Sans TC",sans-serif;fill:var(--ink)}
+.hero svg .sub{fill:var(--mute);font-size:13px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .fig{min-height:300px}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="kicker" style="display:flex;align-items:center;gap:10px"><img class="logo" src="logo.png" alt="信義房屋" width="137" height="32" style="height:32px">中科店</p>
+    <h1>吳國禎<small>逢甲・中科・水湳 買賣找我</small></h1>
+    <p class="lead">買房、賣房、換屋、投資,我先把行情、稅費和每月負擔算給你看,讓你看懂數字再做決定。</p>
+    <div class="cta">
+      <a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">LINE 聊聊</a>
+      <a class="btn" href="tel:0989281089">0989-281-089</a>
+      <a class="btn dark" href="#tools">先試算看看</a>
+    </div>
+  </div>
+  <div class="fig" aria-label="逢甲、中科、水湳商圈路線示意圖">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+      <ellipse cx="512" cy="232" rx="58" ry="44" fill="#00a05a" opacity=".16"/>
+      <ellipse cx="512" cy="232" rx="36" ry="26" fill="#00a05a" opacity=".22"/>
+      <text x="512" y="237" text-anchor="middle" class="sub">中央公園</text>
+      <path d="M40 350H560" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 22" fill="none"/>
+      <text x="40" y="390" class="sub">台灣大道・捷運藍線(興建中)</text>
+      <path d="M50 120H110L250 260" stroke="#e6261f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M250 260H330L460 130H560" stroke="#ffb400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g fill="var(--bg)" stroke="var(--ink)" stroke-width="5">
+        <circle cx="110" cy="120" r="15"/><circle cx="250" cy="260" r="19"/><circle cx="470" cy="130" r="15"/>
+      </g>
+      <text x="110" y="78" text-anchor="middle" font-size="24" font-weight="900">中科</text>
+      <text x="110" y="98" text-anchor="middle" class="sub">科技通勤・首購換屋</text>
+      <text x="250" y="306" text-anchor="middle" font-size="24" font-weight="900">逢甲</text>
+      <text x="250" y="326" text-anchor="middle" class="sub">商圈機能・收租投資</text>
+      <text x="470" y="88" text-anchor="middle" font-size="24" font-weight="900">水湳</text>
+      <text x="470" y="108" text-anchor="middle" class="sub">重大建設・新興重劃</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.about{background:var(--card)}
+.about .wrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.photo{width:180px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #c9a46a;display:block;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stats div{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px}
+.stats b{display:block;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.facts div{background:var(--bg);border-radius:14px;padding:14px 16px}.facts b{display:block}
+.awards{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.awards li{background:var(--bg);border:2px solid #c9a46a;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+@media(max-width:600px){.about .wrap{grid-template-columns:1fr}.photo{width:130px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats div{padding:12px}.stats b{font-size:22px;white-space:normal}.stats div{font-size:14px}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <img class="photo" src="photo.jpg" alt="吳國禎照片" width="180" height="180">
+  <div>
+    <h2><i style="--c:var(--red)"></i>關於我</h2>
+    <p class="lead" style="color:var(--ink)">我是吳國禎,信義房屋中科店店經理,在西屯做房仲已經十年多,一路累積成交了 77 組賣方、64 組買方。主要服務逢甲、中科、水湳一帶的買方、賣方和換屋族,土地案件也是我的專長。不管是第一次買房,還是想把手上的房子賣個好價錢,我都會先把行情、稅費和流程講清楚,再陪你一步一步完成。</p>
+    <div class="stats">
+      <div><b>77 組</b>成交賣方</div>
+      <div><b>64 組</b>成交買方</div>
+      <div><b>10–11 年</b>從業時間</div>
+    </div>
+    <div class="facts">
+      <div><b>服務據點</b>信義房屋 中科店<br>台中市西屯區福雅路 141 號</div>
+      <div><b>主營區域</b>台中市西屯區(逢甲、中科、水湳)</div>
+      <div><b>不動產營業員證書字號</b>(105)登字第306740號(換發)</div>
+    </div>
+    <h3 style="font-size:18px;margin-top:22px">榮譽與肯定</h3>
+    <ul class="awards">
+      <li>土地達人</li><li>2023 年 7 月 區業績 TOP1</li><li>2022 年度 區業績 TOP3</li><li>2022 年度 區成件 TOP3</li>
+      <li>2022 年 11 月 區業績 TOP3</li><li>2022 年 8 月 區業績 TOP2</li><li>2022 年 5 月 區業績 TOP1</li>
+      <li>2021 年 8 月 區業績 TOP3</li><li>2021 年 4 月 區業績 TOP1</li><li>2017 年第 3 季 服務品質獎</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.areas .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.area{border:2px solid var(--rule);border-radius:20px;padding:22px}
+.area h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.area h3 i{width:16px;height:16px;border-radius:50%;border:5px solid var(--c);flex:none}
+.area .who{font-weight:700;margin:6px 0 10px}
+.area ul{margin:0;padding-left:1.2em}.area li{margin:4px 0}
+.transit{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:20px;padding:20px 22px}
+.transit .dot{width:48px;height:48px;border-radius:50%;border:8px solid var(--blue)}
+
+</style>
+<section class="band areas" id="areas"><div class="wrap">
+  <h2><i style="--c:var(--amber)"></i>我的五個商圈</h2>
+  <p class="lead">同樣在西屯,逢甲、中科、國安一路、世貿、水湳五個區塊的客群和看房重點都不一樣。先搞清楚你適合哪一塊,再談價格。</p>
+  <div class="grid">
+    <article class="area" style="--c:#e6261f">
+      <h3><i></i>逢甲</h3>
+      <p class="who">適合:投資收租、學生家長、喜歡熱鬧的上班族</p>
+      <ul>
+        <li>逢甲商圈周邊租屋需求穩定,套房、小宅產品多</li>
+        <li>生活機能齊全,吃、買、交通都方便</li>
+        <li>看房重點:租金行情、大樓管理、噪音與停車</li>
+      </ul>
+    </article>
+    <article class="area" style="--c:var(--blue)">
+      <h3><i></i>中科</h3>
+      <p class="who">適合:科技業上班族、首購族、換屋家庭</p>
+      <ul>
+        <li>鄰近中部科學園區台中園區,上下班通勤時間短</li>
+        <li>新成屋、新建案多,社區規劃較完整</li>
+        <li>看房重點:通勤路線、學區、公設比與管理費</li>
+      </ul>
+    </article>
+    <article class="area" style="--c:#8a3ffc">
+      <h3><i></i>國安一路</h3>
+      <p class="who">適合:首購族、小家庭、中科上班族</p>
+      <ul>
+        <li>大樓社區集中,從國安國宅到凱悅、領袖、太子 W 等社區都有</li>
+        <li>鄰近中科和福科路一帶,上下班通勤方便</li>
+        <li>看房重點:各社區屋齡落差大,比較管理品質、車位和公設</li>
+      </ul>
+    </article>
+    <article class="area" style="--c:#ffb400">
+      <h3><i></i>世貿</h3>
+      <p class="who">適合:預算有限的首購族、想低總價置產的人</p>
+      <ul>
+        <li>台中世貿中心周邊,工業區一路一帶華廈、大樓多</li>
+        <li>物件總價帶相對親民,首購入門門檻較低</li>
+        <li>看房重點:屋齡多半較高,留意管線、漏水和大樓維護狀況</li>
+      </ul>
+    </article>
+    <article class="area" style="--c:#00a05a">
+      <h3><i></i>水湳</h3>
+      <p class="who">適合:重視居住品質、看好長期發展的買方</p>
+      <ul>
+        <li>園區以約 67 公頃的中央生態公園為核心</li>
+        <li>綠美圖、台中國際會展中心已啟用;水湳轉運中心 2026 年 8 月啟用</li>
+        <li>台中超巨蛋規劃落腳水湳;部分建設時程仍有變數</li>
+      </ul>
+    </article>
+  </div>
+  <div class="transit">
+    <div class="dot" aria-hidden="true"></div>
+    <div><b>捷運藍線</b>:2026 年 8 月動工,沿台灣大道興建。高架段目標 2033–2034 年通車,市區地下段預計再晚約兩年。<br><span class="note">商圈資訊整理自公開報導,更新至 2026 年 12 月;建設時程以市府公告為準。</span></div>
+  </div>
+</div></section>
+
+<style>
+.lst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.lst button{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--rule);border-radius:18px;padding:18px;display:grid;gap:6px;min-height:44px}
+.lst button:hover{border-color:var(--ink)}.lst button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lst b{font-size:19px}.lst span{color:var(--mute);font-size:15px}.lst em{font-style:normal;font-weight:700;color:var(--line);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px}
+.card{border:2px solid var(--ink);border-radius:22px;padding:22px;display:grid;gap:10px;text-decoration:none;color:var(--ink)}
+.card:hover{background:var(--card)}.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff}
+.tags span.g{background:var(--ink);color:var(--bg)}
+.card h4{margin:0;font-size:20px;line-height:1.3}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.price b{font-size:34px;font-weight:900;color:var(--red);white-space:nowrap}
+.price s{color:var(--mute);white-space:nowrap}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}.spec dt{color:var(--mute)}.spec dd{margin:0}
+.card em{font-style:normal;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--rule);background:none;color:var(--ink);font:600 15px/1 inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sort{display:flex;align-items:center;gap:8px;font-size:15px}.sort select{width:auto}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.mini a{display:grid;gap:4px;padding:16px;border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);border:2px solid transparent}
+.mini a:hover{border-color:var(--ink)}.mini a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mini .tp{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--mute)}
+.mini b{font-size:17px;line-height:1.35}.mini .pr{font-size:24px;font-weight:900;color:var(--red);white-space:nowrap}
+.mini .sp{font-size:14px;color:var(--mute)}
+.ask{margin-top:30px;background:var(--card);border-radius:22px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ask b{display:block;font-size:20px}.ask span{color:var(--mute)}
+.more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+@media(max-width:900px){.lst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.lst{grid-template-columns:1fr}}
+</style>
+<section class="band" id="listings"><div class="wrap">
+  <h2><i style="--c:var(--red)"></i>最新好案</h2>
+  <h3 style="font-size:20px;margin-top:22px">店長精選</h3>
+  <div class="feat" id="feat"></div>
+  <p class="note">價格與銷售狀態可能隨時變動,以信義房屋官網為準。坪數為登記面積。資料更新:2026 年 12 月 5 日。</p>
+
+  <h3 style="font-size:20px;margin-top:34px">逢甲・中科・水湳 信義在售住宅</h3>
+  <p class="lead" style="margin-top:4px">信義房屋在逢甲、中科、國安一路、世貿、水湳銷售中的住宅,每週自動更新。這些物件我都能帶看和服務,可以依區域和房型篩選,點物件到信義官網看照片和 3D 賞屋。</p>
+  <div class="filters">
+    <div class="chips" id="fArea" role="group" aria-label="區域"></div>
+    <div class="chips" id="fType" role="group" aria-label="房型"></div>
+    <label class="sort">排序<select id="fSort"><option value="p">總價低到高</option><option value="pd">總價高到低</option><option value="s">坪數大到小</option></select></label>
+  </div>
+  <p class="note" id="lCount" aria-live="polite">物件載入中…</p>
+  <div class="mini" id="lGrid"></div>
+  <div style="margin-top:14px"><button class="btn" id="lMore" type="button" hidden>顯示更多物件</button></div>
+  <p class="note" id="lUpd"></p>
+  <div class="ask">
+    <div><b>找不到喜歡的物件?</b><span>告訴我你的預算、區域和房數,我直接幫你找、傳最新物件給你。</span></div>
+    <div class="cta" style="margin-top:0"><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">LINE 告訴我你的需求</a><a class="btn" href="https://www.sinyi.com.tw/buy/list/Taichung-city/407-zip">看信義官網全部西屯物件</a></div>
+  </div>
+</div></section>
+
+<style>
+.services{background:var(--card)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.svc article{background:var(--bg);border-radius:20px;padding:22px}
+.svc h3{font-size:22px}.svc p{margin:8px 0 12px;color:var(--mute)}
+.svc .tip{border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+.svc .tip b{color:var(--red)}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band services" id="services"><div class="wrap">
+  <h2><i style="--c:var(--green)"></i>我能幫你做什麼</h2>
+  <div class="svc">
+    <article><h3>我要買房</h3><p>依預算和通勤需求篩選物件,看房前先附上實價登錄比較和每月房貸試算。</p><div class="tip"><b>常見盲點</b>:只看總價,忽略車位、公設比和管理費。</div></article>
+    <article><h3>我要賣房</h3><p>用周邊成交行情訂出合理售價,規劃拍照、曝光和帶看,過程中定期回報進度。</p><div class="tip"><b>常見盲點</b>:開價太高拖太久,最後反而賣得更低。</div></article>
+    <article><h3>我要換屋</h3><p>安排先買後賣或先賣後買的時程,同時試算房地合一稅和重購退稅。</p><div class="tip"><b>常見盲點</b>:沒算好銜接期,兩邊房貸同時壓在身上。</div></article>
+    <article><h3>我要投資</h3><p>用租金報酬率、空租風險和持有成本評估物件,也會提醒你短期轉手的稅負。</p><div class="tip"><b>常見盲點</b>:持有未滿 5 年就出售,房地合一稅最高 45%。</div></article>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:26px}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--amber)}
+.steps li{position:relative;padding:0 0 18px 50px}
+.steps li::before{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mute);font-size:15px}
+.steps.sell::before{background:var(--blue)}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+details{border-top:1px solid var(--rule);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}details p{margin:8px 0 0;color:var(--mute)}
+</style>
+<section class="band" id="flow"><div class="wrap">
+  <h2><i style="--c:var(--amber)"></i>買賣流程</h2>
+  <p class="lead">第一次買賣房子別緊張,整個流程大致如下,每一步我都會陪你確認。</p>
+  <div class="flow">
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px">買房</h3>
+      <ol class="steps">
+        <li><b>聊需求、算預算</b><span>先試算自備款和每月房貸,確認買得起多少</span></li>
+        <li><b>看房、比行情</b><span>附上周邊實價登錄,幫你判斷價格合不合理</span></li>
+        <li><b>出價、議價</b><span>以斡旋金或要約書表達購買意願,由我居中協調</span></li>
+        <li><b>簽約</b><span>確認產權、付款方式和交屋條件</span></li>
+        <li><b>用印、完稅、貸款</b><span>由代書辦理過戶,同時跑銀行貸款</span></li>
+        <li><b>交屋</b><span>點交房屋狀況,拿鑰匙</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px">賣房</h3>
+      <ol class="steps sell">
+        <li><b>免費估價</b><span>用周邊成交行情建議合理售價</span></li>
+        <li><b>簽委託</b><span>事先說明服務內容、服務費和委託期間</span></li>
+        <li><b>拍照、曝光、帶看</b><span>定期回報帶看狀況和買方反應</span></li>
+        <li><b>議價、簽約</b><span>幫你爭取好價格和安全的付款條件</span></li>
+        <li><b>過戶、交屋</b><span>代書辦理過戶,價金安全交付</span></li>
+      </ol>
+    </div>
+  </div>
+  <h3 style="font-size:20px;margin:30px 0 6px">常見問題</h3>
+  <details><summary>只是想先了解行情,也可以找你嗎?</summary><p>當然可以。不管是想知道自己房子值多少,還是想了解某個社區的成交價,都可以先 LINE 我,不用有壓力。</p></details>
+  <details><summary>服務費怎麼算?</summary><p>服務費依法規上限並視個案而定。簽任何委託或斡旋之前,我都會先把費用講清楚,讓你確認後再決定。</p></details>
+  <details><summary>換屋要先買還是先賣?</summary><p>要看你的資金和貸款條件。我會幫你試算兩種做法的資金缺口和時程,也會提醒房地合一稅和重購退稅的規定。</p></details>
+  <details><summary>我在外縣市,可以遠端看房嗎?</summary><p>可以先用視訊帶看和照片影片了解物件,真的有興趣再安排親自到現場看。</p></details>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--rule);background:none;color:var(--ink);font:700 16px/1 inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tool[hidden]{display:none}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.check{display:flex;align-items:center;gap:10px;grid-column:1/-1}.check input{width:22px;min-height:22px;height:22px}
+.result{background:var(--ink);color:var(--bg);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.result .big{font-size:clamp(36px,5vw,54px);font-weight:900;line-height:1.05;white-space:nowrap}
+.result .lbl{opacity:.75;font-size:15px}
+.result dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:10px 0 0}
+.result dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}
+.result .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.result .btn{border-color:var(--bg);color:var(--bg)}.result .btn.line{border-color:var(--line);color:#fff}
+@media(max-width:760px){.tool{grid-template-columns:1fr}}@media(max-width:420px){.inputs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2><i style="--c:var(--blue)"></i>試算工具</h2>
+  <p class="lead">輸入數字馬上看結果。這些都是估算,實際金額以銀行核貸和國稅局核定為準。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-loan" aria-selected="true" data-p="p-loan">房貸月付</button>
+    <button class="tab" role="tab" id="t-tax" aria-selected="false" data-p="p-tax">房地合一稅</button>
+    <button class="tab" role="tab" id="t-rent" aria-selected="false" data-p="p-rent">租金報酬率</button>
+  </div>
+
+  <div class="tool" id="p-loan" role="tabpanel">
+    <div class="inputs">
+      <label>房屋總價(萬元)<input id="l-price" type="number" inputmode="decimal" value="1500" min="0"></label>
+      <label>貸款成數(%)<input id="l-ratio" type="number" inputmode="decimal" value="80" min="0" max="100"></label>
+      <label>年利率(%)<input id="l-rate" type="number" inputmode="decimal" value="2.2" step="0.01" min="0"></label>
+      <label>貸款年限(年)<select id="l-years"><option>20</option><option selected>30</option><option>40</option></select></label>
+      <label>寬限期(年)<select id="l-grace"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="lbl" id="l-lbl">每月應繳(本息平均攤還)</span>
+      <span class="big" id="l-big">—</span>
+      <dl id="l-dl"></dl>
+      <div class="row"><button class="btn" data-copy="loan">複製結果</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">用 LINE 問我</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="p-tax" role="tabpanel" hidden>
+    <div class="inputs">
+      <label>出售價格(萬元)<input id="x-sale" type="number" inputmode="decimal" value="1800" min="0"></label>
+      <label>當初買進成本(萬元)<input id="x-cost" type="number" inputmode="decimal" value="1300" min="0"></label>
+      <label>相關費用(萬元)<input id="x-fee" type="number" inputmode="decimal" value="60" min="0"></label>
+      <label>持有期間(年)<input id="x-years" type="number" inputmode="decimal" value="4" step="0.5" min="0"></label>
+      <label class="check"><input id="x-self" type="checkbox">自住:本人、配偶或未成年子女設籍,且持有並居住連續滿 6 年,未出租或營業</label>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="lbl">預估房地合一稅</span>
+      <span class="big" id="x-big">—</span>
+      <dl id="x-dl"></dl>
+      <span class="lbl" style="font-size:13px">個人稅率:2 年內 45%、2–5 年 35%、5–10 年 20%、10 年以上 15%。未扣除土地漲價總數額,也不含重購退稅,僅供參考。</span>
+      <div class="row"><button class="btn" data-copy="tax">複製結果</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">用 LINE 問我</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="p-rent" role="tabpanel" hidden>
+    <div class="inputs">
+      <label>購入總價(萬元)<input id="r-price" type="number" inputmode="decimal" value="800" min="0"></label>
+      <label>每月租金(元)<input id="r-rent" type="number" inputmode="decimal" value="18000" min="0"></label>
+      <label>每年持有成本(元)<input id="r-cost" type="number" inputmode="decimal" value="30000" min="0"></label>
+      <p class="note" style="margin:0;align-self:end">持有成本可包含管理費、房屋稅、地價稅、修繕與空租預備金。</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="lbl">淨租金報酬率</span>
+      <span class="big" id="r-big">—</span>
+      <dl id="r-dl"></dl>
+      <div class="row"><button class="btn" data-copy="rent">複製結果</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">用 LINE 問我</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.join{background:var(--ink);color:var(--bg)}
+.join h2 i{background:var(--ink)}
+.join .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.perks div{border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:20px;padding:20px}
+.perks b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;color:var(--amber);line-height:1.1;margin-bottom:6px;white-space:nowrap}
+.join .btn{border-color:var(--bg);color:var(--bg)}.join .btn.gold{background:var(--amber);border-color:var(--amber);color:#111}.join .btn.line{border-color:var(--line);color:#fff}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.perks{grid-template-columns:1fr}}
+</style>
+<section class="band join" id="join"><div class="wrap">
+  <h2><i style="--c:var(--amber)"></i>想當房仲?跟我一起在信義打拚</h2>
+  <p class="lead">沒有經驗也沒關係。信義房屋正在招募不動產經紀人員,新人有收入保障和完整培訓,我也會親自帶你入門。</p>
+  <div class="perks">
+    <div><b>月保障 5 萬</b>前 6 個月不論業績,每月都有保障收入</div>
+    <div><b>30 天試用</b>覺得不適合,符合資格者第 30 天離職可領 5 萬元轉職金</div>
+    <div><b>180 天培訓</b>線上課程、一對一帶領和實戰演練,非本科也能學會</div>
+    <div><b>看能力晉升</b>升遷看實力不看年資,可以往店長或內部轉調發展</div>
+  </div>
+  <div class="cta" style="margin-top:24px">
+    <a class="btn gold" href="https://hr.sinyi.com.tw/elite?ref=359856">到信義官方網站報名</a>
+    <a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">先 LINE 問我工作內容</a>
+  </div>
+  <p class="note" style="color:inherit;opacity:.7;margin-top:14px">報名時推薦碼請填 359856。以上條件整理自信義房屋徵才網頁,實際內容與資格以信義房屋官方公告為準。</p>
+</div></section>
+
+<style>
+.contact{background:var(--card)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+form .full{grid-column:1/-1}
+.direct{background:var(--bg);border-radius:24px;padding:24px;display:grid;gap:14px;align-content:start}
+.direct p{margin:0}.direct b{display:block;font-size:22px;white-space:nowrap}
+#msg{min-height:150px}
+#out[hidden]{display:none}
+.qr{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px}.qr img,.qr canvas{display:block;width:160px;height:160px}
+@media(max-width:800px){.contact .wrap{grid-template-columns:1fr}}@media(max-width:480px){form{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2><i style="--c:var(--red)"></i>跟我說你的需求</h2>
+    <p class="lead">填好後按「產生訊息」,把內容複製貼到 LINE 傳給我就好。這個網站不會儲存你填的資料。</p>
+    <form id="f">
+      <label>怎麼稱呼你<input id="f-name" required autocomplete="name"></label>
+      <label>聯絡電話<input id="f-tel" type="tel" autocomplete="tel"></label>
+      <label>需求<select id="f-need"><option>我要買房</option><option>我要賣房</option><option>我要換屋</option><option>我要投資</option><option>先問問看</option></select></label>
+      <label>區域<select id="f-area"><option>逢甲</option><option>中科</option><option>水湳</option><option>西屯其他區域</option><option>還沒決定</option></select></label>
+      <label class="full">方便聯絡的時間<input id="f-time" placeholder="例如:平日晚上 7 點後"></label>
+      <label class="full">其他想說的<textarea id="f-note" rows="3" placeholder="預算、坪數、房數、物件地址等"></textarea></label>
+      <button class="btn dark full" type="submit">產生訊息</button>
+    </form>
+    <div id="out" hidden style="margin-top:16px">
+      <label>要傳給我的訊息<textarea id="msg" readonly></textarea></label>
+      <div class="cta" style="margin-top:12px"><button class="btn dark" id="copyMsg" type="button">複製訊息</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">開啟 LINE 傳送</a></div>
+      <p class="note" id="copied" aria-live="polite"></p>
+    </div>
+  </div>
+  <aside class="direct">
+    <p class="note">直接聯絡</p>
+    <div><p style="margin:0 0 8px">手機掃描加 LINE</p><div id="qr" class="qr" aria-label="LINE 加好友 QR Code"></div></div>
+    <p>服務專線<b><a href="tel:0989281089" style="color:inherit">0989-281-089</a></b><b><a href="tel:0963378119" style="color:inherit">0963-378-119</a></b></p>
+    <p>服務據點<b style="font-size:18px;white-space:normal">信義房屋 中科店<br>台中市西屯區福雅路 141 號</b></p>
+    <p>分店電話<b><a href="tel:0423692765" style="color:inherit">04-2369-2765</a></b></p>
+    <a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">加 LINE 好友</a>
+  </aside>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img class="logo" src="logo.png" alt="信義房屋" width="120" height="28">吳國禎|中科店 店經理|0989-281-089 / 0963-378-119|台中市西屯區福雅路 141 號</span>
+  <span>不動產營業員證書字號:(105)登字第306740號(換發)</span>
+  <span>試算結果僅供參考,實際以銀行與稅捐機關為準。</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=id=>{const n=parseFloat($(id).value);return isFinite(n)&&n>0?n:0};
+const nt=n=>Math.round(n).toLocaleString('zh-TW')+' 元';
+const wan=n=>(Math.round(n/1000)/10).toLocaleString('zh-TW')+' 萬';
+const pct=n=>(n*100).toFixed(2)+'%';
+const dl=(el,rows)=>{el.innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')};
+const texts={};
+
+const loan=()=>{
+  const price=v('l-price')*1e4,ratio=Math.min(v('l-ratio'),100)/100,r=v('l-rate')/1200,n=v('l-years')*12,g=Math.min(v('l-grace')*12,n-12);
+  const amt=price*ratio,m=n-g;
+  const pay=m>0?(r?amt*r/(1-Math.pow(1+r,-m)):amt/m):0;
+  const io=amt*r,interest=io*g+pay*m-amt;
+  $('l-big').textContent=nt(pay);
+  $('l-lbl').textContent=g?'寬限期後每月應繳':'每月應繳(本息平均攤還)';
+  const rows=[['自備款',wan(price-amt)],['貸款金額',wan(amt)]];
+  if(g)rows.push(['寬限期每月(只繳息)',nt(io)]);
+  rows.push(['總利息',wan(interest)]);
+  dl($('l-dl'),rows);
+  texts.loan=`【房貸試算】總價 ${v('l-price')} 萬,貸 ${Math.round(ratio*100)}%,利率 ${v('l-rate')}%,${v('l-years')} 年`+(g?`,寬限 ${g/12} 年`:'')+`\n`+(g?`寬限期每月約 ${nt(io)},之後`:'')+`每月約 ${nt(pay)}\n自備款約 ${wan(price-amt)},總利息約 ${wan(interest)}`;
+};
+const tax=()=>{
+  const gain=(v('x-sale')-v('x-cost')-v('x-fee'))*1e4,y=v('x-years'),self=$('x-self').checked&&y>=6;
+  let t=0,rate;
+  if(self){rate='自住優惠:400 萬內免稅,超過部分 10%';t=Math.max(0,gain-4e6)*.1}
+  else{const p=y<=2?.45:y<=5?.35:y<=10?.2:.15;rate='稅率 '+Math.round(p*100)+'%';t=Math.max(0,gain)*p}
+  $('x-big').textContent=nt(t);
+  const rows=[['交易所得',gain>0?wan(gain):'無獲利'],['適用',rate]];
+  if($('x-self').checked&&y<6)rows.push(['提醒','自住未滿 6 年,不適用優惠']);
+  dl($('x-dl'),rows);
+  texts.tax=`【房地合一稅試算】售價 ${v('x-sale')} 萬,成本 ${v('x-cost')} 萬,費用 ${v('x-fee')} 萬,持有 ${y} 年\n交易所得約 ${gain>0?wan(gain):'0'},${rate}\n預估稅額約 ${nt(t)}`;
+};
+const rent=()=>{
+  const price=v('r-price')*1e4,yr=v('r-rent')*12,cost=v('r-cost');
+  const gross=price?yr/price:0,net=price?(yr-cost)/price:0,back=yr-cost>0?price/(yr-cost):0;
+  $('r-big').textContent=pct(net);
+  dl($('r-dl'),[['毛報酬率',pct(gross)],['年租金收入',nt(yr)],['扣除成本後',nt(yr-cost)],['回本年數',back?back.toFixed(1)+' 年':'—']]);
+  texts.rent=`【租金報酬率試算】總價 ${v('r-price')} 萬,月租 ${v('r-rent').toLocaleString('zh-TW')} 元,年成本 ${cost.toLocaleString('zh-TW')} 元\n毛報酬率 ${pct(gross)},淨報酬率 ${pct(net)},約 ${back?back.toFixed(1):'—'} 年回本`;
+};
+const calcs={loan,tax,rent};
+document.querySelectorAll('#p-loan input,#p-loan select').forEach(e=>e.addEventListener('input',loan));
+document.querySelectorAll('#p-tax input').forEach(e=>e.addEventListener('input',tax));
+document.querySelectorAll('#p-rent input').forEach(e=>e.addEventListener('input',rent));
+loan();tax();rent();
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});
+}));
+
+const copy=async(text,btn)=>{
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent='已複製'}catch(e){btn.textContent='請手動複製'}
+  setTimeout(()=>{btn.textContent=old},1800);
+};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(texts[b.dataset.copy]+'\n\n想請吳店長幫我看一下,謝謝!',b)));
+
+const listings=[
+  {title:'賠售市政新銳 A05 棟 3F',url:'https://www.sinyi.com.tw/buy/house/3188NL',tags:['降價','預售'],price:1898,was:2076,
+   spec:[['位置','西屯區 河南路四段'],['坪數','35.24 坪(主+附 17.69 坪)'],['格局','1 房 1 廳 1 衛'],['樓層','3 樓 / 35 樓'],['屋齡','預售'],['車位','坡道平面 1 位(含在總價)']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('feat').innerHTML=listings.map(l=>`<a class="card" href="${esc(l.url)}">
+  <div class="tags">${l.tags.map((t,i)=>`<span class="${i?'g':''}">${esc(t)}</span>`).join('')}</div>
+  <h4>${esc(l.title)}</h4>
+  <div class="price"><b>${l.price.toLocaleString('zh-TW')} 萬</b>${l.was?`<s>原 ${l.was.toLocaleString('zh-TW')} 萬</s>`:''}</div>
+  <dl class="spec">${l.spec.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+  <em>到信義官網看照片和 3D 賞屋 →</em></a>`).join('');
+
+let all=[],fa='全部',ft='全部';
+const AREAS=['全部','逢甲','中科','國安一路','世貿','水湳'],TYPES=['全部','套房・一房','兩房','三房','四房以上','透天別墅'];const PAGE=matchMedia('(max-width:600px)').matches?12:24;let shown=PAGE;
+const chips=(el,list,cur,set)=>{el.innerHTML=list.map(x=>`<button type="button" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
+  el.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{set(list[i]);shown=PAGE;renderL()}))};
+const renderL=()=>{
+  chips($('fArea'),AREAS,fa,x=>fa=x);chips($('fType'),TYPES.filter(t=>t==='全部'||all.some(i=>i.type===t)),ft,x=>ft=x);
+  const s=$('fSort').value;
+  const rows=all.filter(i=>(fa==='全部'||i.area===fa)&&(ft==='全部'||i.type===ft))
+    .sort((a,b)=>s==='pd'?b.price-a.price:s==='s'?b.ping-a.ping:a.price-b.price);
+  $('lCount').textContent=rows.length?`共 ${rows.length} 筆物件`:'這個條件目前沒有物件,換個條件看看,或 LINE 問我。';
+  $('lMore').hidden=rows.length<=shown;
+  $('lGrid').innerHTML=rows.slice(0,shown).map(i=>`<a href="${esc(i.url)}"><span class="tp"><span>${esc(i.area)}</span><span>・${esc(i.type)}</span></span>
+    <b>${esc(i.t)}</b><span class="pr">${Number(i.price).toLocaleString('zh-TW')} 萬</span>
+    <span class="sp">${esc(i.road)}|${esc(i.ping)} 坪|${esc(i.layout)}${i.age!=null?`|屋齡 ${esc(i.age)} 年`:''}${i.car?'|含車位':''}</span></a>`).join('');
+};
+$('fSort').addEventListener('change',()=>{shown=PAGE;renderL()});
+$('lMore').addEventListener('click',()=>{shown+=PAGE;renderL()});
+fetch('listings.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  all=Array.isArray(d.items)?d.items:[];renderL();
+  $('lUpd').textContent=`資料來源:信義房屋官網西屯區銷售中物件(僅列信義房屋受託物件),更新日期 ${d.updated||''}。坪數為建坪,價格與銷售狀態以信義官網為準。`;
+}).catch(()=>{$('lCount').textContent='物件清單暫時無法載入,可以直接看樂屋網上的中科店物件,或 LINE 問我。'});
+
+document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=`吳店長您好,我想看「${b.dataset.ask}」的最新物件清單,麻煩傳給我,謝謝!`;
+  try{await navigator.clipboard.writeText(t);$('askNote').textContent='已複製訊息,點下方「加 LINE」傳給吳店長即可。'}
+  catch(e){$('askNote').textContent='請在 LINE 傳:'+t}
+}));
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const lines=[`吳店長您好,我是${$('f-name').value.trim()}。`,`需求:${$('f-need').value}`,`區域:${$('f-area').value}`];
+  if($('f-tel').value.trim())lines.push(`電話:${$('f-tel').value.trim()}`);
+  if($('f-time').value.trim())lines.push(`方便聯絡:${$('f-time').value.trim()}`);
+  if($('f-note').value.trim())lines.push(`補充:${$('f-note').value.trim()}`);
+  $('msg').value=lines.join('\n');
+  $('out').hidden=false;$('copied').textContent='';
+  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('copyMsg').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('msg').value);$('copied').textContent='已複製,打開 LINE 貼上傳送即可。'}
+  catch(e){$('msg').select();$('copied').textContent='請長按或手動選取文字複製。'}
+});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+try{new QRCode(document.getElementById('qr'),{text:'https://line.me/ti/p/tVweMe2bYz',width:160,height:160,colorDark:'#000000',colorLight:'#ffffff'})}
+catch(e){document.getElementById('qr').innerHTML='<a href="https://line.me/ti/p/tVweMe2bYz" style="color:#111">點此加 LINE</a>'}
+</script>
+</body>
+</html>
