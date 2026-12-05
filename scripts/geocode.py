@@ -49,6 +49,28 @@ def by_number(a):
     if not pts: return None
     best = min(pts, key=lambda n: (abs(n - num), n % 2 != num % 2))
     return pts[best] if abs(best - num) <= 40 else None
+def fuzzy_name(n):
+    k = norm(n)
+    if len(k) < 3: return None
+    for name, pt in named.items():
+        if len(name) >= 3 and (k in name or name in k): return pt
+    return None
+def corner(a):
+    """Several roads listed (e.g. 福科路,永福路): use the spot where the two roads' address points meet."""
+    streets = []
+    for part in a.translate(FW).split(","):
+        m = re.match(r"西屯區(.+?(?:路|街|大道)(?:[一二三四五六七八九]段)?)", part.strip())
+        if m and m.group(1) in addr and m.group(1) not in streets: streets.append(m.group(1))
+    if len(streets) < 2: return None
+    A, B = list(addr[streets[0]].values()), list(addr[streets[1]].values())
+    best = None
+    for p in A:
+        for q in B:
+            d = (p[0]-q[0])**2 + ((p[1]-q[1])*0.91)**2
+            if best is None or d < best[0]: best = (d, p, q)
+    if best and best[0] ** 0.5 * 111000 < 250:
+        return ((best[1][0]+best[2][0])/2, (best[1][1]+best[2][1])/2)
+    return None
 def nominatim(q):
     time.sleep(1.1)
     p = {"q": q, "format": "json", "limit": 1, "countrycodes": "tw",
@@ -61,8 +83,12 @@ def nominatim(q):
 for c in todo:
     hit, how = named.get(norm(c["n"])), "name"
     first = c["a"].split(",")[0]
+    if not hit:
+        hit, how = fuzzy_name(c["n"]), "name"
     if not hit and re.search(r"\d+號", first):
         hit, how = by_number(first), "address"
+    if not hit:
+        hit, how = corner(c["a"]), "corner"
     if not hit:
         road = re.match(r"(西屯區[^\d,巷弄號]+)", first)
         if road: hit, how = nominatim("台中市" + road.group(1)), "road"
