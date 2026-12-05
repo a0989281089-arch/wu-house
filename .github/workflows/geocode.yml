@@ -1,0 +1,19 @@
+name: 社區座標查詢
+on:
+  push:
+    paths: ["data/communities_raw.json", "scripts/geocode.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/geocode.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/coords.json
+          git commit -m "更新社區座標" || echo "no changes"
+          git pull --rebase && git push
