@@ -343,6 +343,7 @@ input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--bg
     <button class="tab" role="tab" id="t-loan" aria-selected="true" data-p="p-loan">房貸月付</button>
     <button class="tab" role="tab" id="t-tax" aria-selected="false" data-p="p-tax">房地合一稅</button>
     <button class="tab" role="tab" id="t-rent" aria-selected="false" data-p="p-rent">租金報酬率</button>
+    <button class="tab" role="tab" id="t-car" aria-selected="false" data-p="p-car">車位拆算</button>
   </div>
 
   <div class="tool" id="p-loan" role="tabpanel">
@@ -363,18 +364,37 @@ input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--bg
 
   <div class="tool" id="p-tax" role="tabpanel" hidden>
     <div class="inputs">
-      <label>出售價格(萬元)<input id="x-sale" type="number" inputmode="decimal" value="1800" min="0"></label>
-      <label>當初買進成本(萬元)<input id="x-cost" type="number" inputmode="decimal" value="1300" min="0"></label>
-      <label>相關費用(萬元)<input id="x-fee" type="number" inputmode="decimal" value="60" min="0"></label>
-      <label>持有期間(年)<input id="x-years" type="number" inputmode="decimal" value="4" step="0.5" min="0"></label>
-      <label class="check"><input id="x-self" type="checkbox">自住:本人、配偶或未成年子女設籍,且持有並居住連續滿 6 年,未出租或營業</label>
+      <label>預計成交價(萬元)<input id="x-sale" type="number" inputmode="decimal" value="1680" min="0"></label>
+      <label>當初買入成本(萬元)<input id="x-cost" type="number" inputmode="decimal" value="1280" min="0"></label>
+      <label>買賣相關費用(萬元)<input id="x-fee" type="number" inputmode="decimal" value="45" min="0"></label>
+      <label>土地漲價總數額(萬元)<input id="x-land" type="number" inputmode="decimal" value="60" min="0"></label>
+      <label style="grid-column:1/-1">持有期間<select id="x-period"><option value="0.45">2 年以內(45%)</option><option value="0.35">超過 2 年、未滿 5 年(35%)</option><option value="0.2" selected>超過 5 年、未滿 10 年(20%)</option><option value="0.15">超過 10 年(15%)</option></select></label>
+      <label class="check"><input id="x-est" type="checkbox">費用沒有單據,改用法定推計(成交價 3%,上限 30 萬)</label>
+      <label class="check"><input id="x-self" type="checkbox">符合自住優惠:本人、配偶或未成年子女設籍並居住滿 6 年,期間沒有出租或營業(400 萬內免稅,超過部分 10%)</label>
     </div>
     <div class="result" aria-live="polite">
-      <span class="lbl">預估房地合一稅</span>
+      <span class="lbl">預估應納房地合一稅</span>
       <span class="big" id="x-big">—</span>
+      <p id="x-desc" style="margin:4px 0 0;font-weight:700"></p>
       <dl id="x-dl"></dl>
-      <span class="lbl" style="font-size:13px">個人稅率:2 年內 45%、2–5 年 35%、5–10 年 20%、10 年以上 15%。未扣除土地漲價總數額,也不含重購退稅,僅供參考。</span>
+      <span class="lbl" style="font-size:13px">簡化估算,未含預售屋、非自願出售、繼承、重購退稅等特殊情況,實際以國稅局核定為準。</span>
       <div class="row"><button class="btn" data-copy="tax">複製結果</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">用 LINE 問我</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="p-car" role="tabpanel" hidden>
+    <div class="inputs">
+      <label>成交總價(含車位,萬元)<input id="c-total" type="number" inputmode="decimal" value="1880" min="0"></label>
+      <label>車位價格(萬元)<input id="c-car" type="number" inputmode="decimal" value="230" min="0"></label>
+      <label>權狀總坪數(含車位)<input id="c-ping" type="number" inputmode="decimal" value="45.2" step="0.01" min="0"></label>
+      <label>車位坪數<input id="c-carping" type="number" inputmode="decimal" value="9.5" step="0.01" min="0"></label>
+      <p class="note" style="margin:0;grid-column:1/-1">實價登錄和廣告常把車位一起算進單價,把車位拆開來看,才是房子本身真正的單價。車位價格和坪數可看實價登錄或權狀。</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="lbl">扣除車位後的房屋單價</span>
+      <span class="big" id="c-big">—</span>
+      <dl id="c-dl"></dl>
+      <div class="row"><button class="btn" data-copy="car">複製結果</button><a class="btn line" href="https://line.me/ti/p/tVweMe2bYz">用 LINE 問我</a></div>
     </div>
   </div>
 
@@ -495,15 +515,24 @@ const loan=()=>{
   texts.loan=`【房貸試算】總價 ${v('l-price')} 萬,貸 ${Math.round(ratio*100)}%,利率 ${v('l-rate')}%,${v('l-years')} 年`+(g?`,寬限 ${g/12} 年`:'')+`\n`+(g?`寬限期每月約 ${nt(io)},之後`:'')+`每月約 ${nt(pay)}\n自備款約 ${wan(price-amt)},總利息約 ${wan(interest)}`;
 };
 const tax=()=>{
-  const gain=(v('x-sale')-v('x-cost')-v('x-fee'))*1e4,y=v('x-years'),self=$('x-self').checked&&y>=6;
-  let t=0,rate;
-  if(self){rate='自住優惠:400 萬內免稅,超過部分 10%';t=Math.max(0,gain-4e6)*.1}
-  else{const p=y<=2?.45:y<=5?.35:y<=10?.2:.15;rate='稅率 '+Math.round(p*100)+'%';t=Math.max(0,gain)*p}
-  $('x-big').textContent=nt(t);
-  const rows=[['交易所得',gain>0?wan(gain):'無獲利'],['適用',rate]];
-  if($('x-self').checked&&y<6)rows.push(['提醒','自住未滿 6 年,不適用優惠']);
-  dl($('x-dl'),rows);
-  texts.tax=`【房地合一稅試算】售價 ${v('x-sale')} 萬,成本 ${v('x-cost')} 萬,費用 ${v('x-fee')} 萬,持有 ${y} 年\n交易所得約 ${gain>0?wan(gain):'0'},${rate}\n預估稅額約 ${nt(t)}`;
+  const sale=v('x-sale'),cost=v('x-cost'),land=v('x-land'),est=$('x-est').checked,self=$('x-self').checked;
+  const fee=est?Math.min(sale*.03,30):v('x-fee');$('x-fee').disabled=est;
+  const gain=Math.max(0,sale-cost-fee-land),p=parseFloat($('x-period').value);
+  const t=self?Math.max(0,gain-400)*.1:gain*p;
+  const f1=n=>(Math.round(n*10)/10).toFixed(1);
+  $('x-big').textContent=f1(t)+' 萬';
+  const rule=self?'自住 400 萬內免稅,超過部分 10%':'稅率 '+Math.round(p*100)+'%';
+  $('x-desc').textContent=`課稅所得 ${f1(gain)} 萬,${rule}(費用以 ${f1(fee)} 萬計)`;
+  dl($('x-dl'),[['成交價 − 成本',f1(sale-cost)+' 萬'],['扣除費用',f1(fee)+' 萬'],['扣除土地漲價總數額',f1(land)+' 萬']]);
+  texts.tax=`【房地合一稅試算】成交價 ${sale} 萬,買入成本 ${cost} 萬,費用 ${f1(fee)} 萬,土地漲價總數額 ${land} 萬,${$('x-period').selectedOptions[0].textContent}${self?',符合自住優惠':''}\n課稅所得 ${f1(gain)} 萬,${rule}\n預估應納稅額約 ${f1(t)} 萬`;
+};
+const car=()=>{
+  const total=v('c-total'),cp=v('c-car'),ping=v('c-ping'),cping=Math.min(v('c-carping'),ping);
+  const hp=total-cp,hping=ping-cping,f1=n=>(Math.round(n*10)/10).toFixed(1);
+  const u=hping>0?hp/hping:0,raw=ping>0?total/ping:0;
+  $('c-big').textContent=hping>0?f1(u)+' 萬/坪':'—';
+  dl($('c-dl'),[['房屋部分總價',f1(hp)+' 萬'],['房屋坪數(扣除車位)',f1(hping)+' 坪'],['車位不拆的單價',raw?f1(raw)+' 萬/坪':'—'],['差異',raw&&u?(u>=raw?'+':'')+f1(u-raw)+' 萬/坪':'—']]);
+  texts.car=`【車位拆算】總價 ${total} 萬(含車位 ${cp} 萬),權狀 ${ping} 坪(車位 ${cping} 坪)\n扣除車位後房屋單價約 ${f1(u)} 萬/坪(不拆車位為 ${f1(raw)} 萬/坪)`;
 };
 const rent=()=>{
   const price=v('r-price')*1e4,yr=v('r-rent')*12,cost=v('r-cost');
@@ -512,11 +541,12 @@ const rent=()=>{
   dl($('r-dl'),[['毛報酬率',pct(gross)],['年租金收入',nt(yr)],['扣除成本後',nt(yr-cost)],['回本年數',back?back.toFixed(1)+' 年':'—']]);
   texts.rent=`【租金報酬率試算】總價 ${v('r-price')} 萬,月租 ${v('r-rent').toLocaleString('zh-TW')} 元,年成本 ${cost.toLocaleString('zh-TW')} 元\n毛報酬率 ${pct(gross)},淨報酬率 ${pct(net)},約 ${back?back.toFixed(1):'—'} 年回本`;
 };
-const calcs={loan,tax,rent};
+const calcs={loan,tax,rent,car};
 document.querySelectorAll('#p-loan input,#p-loan select').forEach(e=>e.addEventListener('input',loan));
-document.querySelectorAll('#p-tax input').forEach(e=>e.addEventListener('input',tax));
+document.querySelectorAll('#p-tax input,#p-tax select').forEach(e=>{e.addEventListener('input',tax);e.addEventListener('change',tax)});
+document.querySelectorAll('#p-car input').forEach(e=>e.addEventListener('input',car));
 document.querySelectorAll('#p-rent input').forEach(e=>e.addEventListener('input',rent));
-loan();tax();rent();
+loan();tax();rent();car();
 
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});
