@@ -149,7 +149,7 @@ print("西屯近一年大樓華廈單價中位數:", DIST_MED)
 
 # ---------- POIs (OpenStreetMap) ----------
 POI_CATS = [("超市", '["shop"="supermarket"]'), ("傳統市場", '["amenity"="marketplace"]'), ("便利商店", '["shop"="convenience"]'),
-            ("國小", '["amenity"="school"]["name"~"國小|國民小學|小學"]'), ("國中", '["amenity"="school"]["name"~"國中|國民中學|中學"]'),
+            ("國小", '["amenity"="school"]["name"~"國小|國民小學"]'), ("國中", '["amenity"="school"]["name"~"國中|國民中學"]'),
             ("公園", '["leisure"="park"]["name"]'), ("醫院診所", '["amenity"~"hospital|clinic"]'),
             ("捷運站", '["station"="subway"]'), ("火車站", '["railway"="station"]["station"!="subway"]')]
 pois = {}
