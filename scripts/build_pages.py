@@ -158,10 +158,15 @@ if os.path.exists(P("data/pois.json")):
 if not pois.get("items"):
     bb = "24.12,120.57,24.23,120.71"
     q = "[out:json][timeout:120];(" + "".join(f'nwr{t}({bb});' for _, t in POI_CATS) + ");out center tags;"
+    res = None
+    for ep in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+               "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]:
+        try:
+            req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": "wu-house-community-pages/1.0"})
+            res = json.loads(urllib.request.urlopen(req, timeout=180).read().decode("utf-8")); print("overpass ok:", ep); break
+        except Exception as ex: print("overpass failed:", ep, ex)
     try:
-        req = urllib.request.Request("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data": q}).encode(),
-                                     headers={"User-Agent": "wu-house-community-pages/1.0"})
-        res = json.loads(urllib.request.urlopen(req, timeout=180).read().decode("utf-8"))
+        if res is None: raise RuntimeError("all overpass servers failed")
         items = []
         for e in res.get("elements", []):
             t = e.get("tags", {}); lat = e.get("lat") or e.get("center", {}).get("lat"); lon = e.get("lon") or e.get("center", {}).get("lon")
