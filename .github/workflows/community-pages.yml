@@ -1,0 +1,23 @@
+name: 社區分析頁
+on:
+  schedule:
+    - cron: "17 23 * * 0"   # 每週一 07:17(台灣時間)
+  push:
+    paths: ["scripts/fetch_lvr.py", "scripts/build_pages.py", "data/communities_raw.json", "data/coords.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: community-pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch_lvr.py
+      - run: if [ -f scripts/build_pages.py ]; then python3 scripts/build_pages.py; fi
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/lvr_xitun.csv data/community_stats.json community 2>/dev/null || true
+          git commit -m "更新社區分析頁" || echo "no changes"
+          git pull --rebase && git push
