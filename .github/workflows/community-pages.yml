@@ -18,6 +18,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/lvr_xitun.csv data/community_stats.json community 2>/dev/null || true
+          git add -A data community
           git commit -m "更新社區分析頁" || echo "no changes"
           git pull --rebase && git push
