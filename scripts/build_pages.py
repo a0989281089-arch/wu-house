@@ -84,12 +84,24 @@ with open(P("data/lvr_xitun.csv"), encoding="utf-8") as f:
             unit = (total - car_p) / (main_a / PING) / 1e4
             if not (5 < unit < 300): unit = None
         comp = roc_date(r["建築完成年月"])
-        deals.append({"y": d[0], "m": d[1], "addr": ad, "type": r["建物型態"], "tf": cn_num(r["總樓層數"]),
+        deals.append({"ct": r["車位類別"].strip(), "cp": car_p, "main": main_a, "rawtotal": total, "est": False, "y": d[0], "m": d[1], "addr": ad, "type": r["建物型態"], "tf": cn_num(r["總樓層數"]),
                       "floor": r["移轉層次"], "comp": comp[0] if comp else None, "rooms": int(fnum(r["建物現況格局-房"])),
                       "halls": int(fnum(r["建物現況格局-廳"])), "baths": int(fnum(r["建物現況格局-衛"])),
                       "ping": round(main_a / PING, 1), "total": round(total / 1e4), "car": has_car,
                       "unit": round(unit, 1) if unit else None, "ok": not BAD_NOTE.search(r["備註"] or "")})
 latest = max((d["y"], d["m"]) for d in deals)
+# 車位未拆價的交易:用西屯區近三年同類車位的成交價中位數估算車位價格
+car_med = defaultdict(list)
+for d in deals:
+    if d["cp"] > 0 and (latest[0] - d["y"]) * 12 + latest[1] - d["m"] < 36: car_med[d["ct"]].append(d["cp"])
+car_med = {k: statistics.median(v) for k, v in car_med.items() if len(v) >= 5}
+car_all = statistics.median([v for k, v in car_med.items()]) if car_med else 0
+for d in deals:
+    if d["car"] and d["cp"] == 0 and d["main"] > 5 and d["rawtotal"] > 0 and car_all:
+        est = car_med.get(d["ct"], car_all)
+        u = (d["rawtotal"] - est) / (d["main"] / PING) / 1e4
+        if 5 < u < 300: d["unit"], d["est"] = round(u, 1), True
+print("estimated parking prices:", {k: round(v / 1e4) for k, v in car_med.items()})
 print("deals:", len(deals), "latest:", latest)
 def months_ago(d): return (latest[0] - d["y"]) * 12 + latest[1] - d["m"]
 
@@ -114,7 +126,7 @@ def score(c, d):
         if p["lo"] is not None and a["lo"] is not None:
             gap = 0 if a["lo"] <= p["lo"] <= a["hi"] else min(abs(p["lo"] - a["lo"]), abs(p["lo"] - a["hi"]))
             if gap > 30: continue
-            s = 10 - gap / 5
+            s = 10 - gap / 2
         else: s = 3
         if not (ci["comp"] and d["comp"]): s -= 2
         best = s if best is None else max(best, s)
@@ -216,8 +228,11 @@ for c in comms:
     cid = c["id"]; D = [d for d in by_comm.get(cid, []) if d["ok"]]
     U12 = [d for d in D if d["unit"] and months_ago(d) < 12]; U24 = [d for d in D if d["unit"] and 12 <= months_ago(d) < 24]
     m12, m24 = med([d["unit"] for d in U12]), med([d["unit"] for d in U24])
+    U36 = [d for d in D if d["unit"] and months_ago(d) < 36]
+    win, Uw = ("近一年", U12) if len(U12) >= 3 else ("近三年", U36)
+    mw = med([d["unit"] for d in Uw])
     yoy = round((m12 - m24) / m24 * 100, 1) if m12 and m24 else None
-    prem = round((m12 - DIST_MED) / DIST_MED * 100, 1) if m12 and DIST_MED else None
+    prem = round((mw - DIST_MED) / DIST_MED * 100, 1) if mw and DIST_MED else None
     recent = sorted(D, key=lambda d: (d["y"], d["m"]), reverse=True)
     last10 = [d["unit"] for d in recent if d["unit"]][:10]
     years = sorted({d["y"] for d in D})[-5:]
@@ -236,7 +251,7 @@ for c in comms:
     rb = defaultdict(list)
     for d in D:
         if d["rooms"] > 0: rb["4房以上" if d["rooms"] >= 4 else f'{d["rooms"]}房'].append(d)
-    stats_out[cid] = {"m12": m12, "n12": len(U12), "yoy": yoy}
+    stats_out[cid] = {"m12": m12, "n12": len(U12), "yoy": yoy, "mw": mw, "nw": len(Uw), "win": win}
     pos = located.get(cid)
     near = sorted(((dist_m(pos, located[o["id"]]), o) for o in comms if o["id"] != cid and o["id"] in located), key=lambda x: x[0])[:6] if pos else []
     life = []
@@ -255,13 +270,14 @@ for c in comms:
     if isinstance(c.get("h"), (int, float)): hl.append(f"共 {c['h']} 戶," + ("大型社區,公設與管理通常較完整" if c["h"] >= 300 else "中型社區" if c["h"] >= 120 else "小而精緻的社區,住戶單純"))
     if len(U12) >= 10: hl.append(f"近一年有 {len(U12)} 筆成交,買賣活絡,行情透明")
     elif U12: hl.append(f"近一年有 {len(U12)} 筆成交")
+    elif U36: hl.append(f"近三年有 {len(U36)} 筆成交,屋主惜售、釋出量少")
     if prem is not None: hl.append(f"單價比西屯區大樓華廈中位數{'高' if prem > 0 else '低'} {abs(prem)}%")
     if rb:
         top = max(rb.items(), key=lambda kv: len(kv[1]))[0]; hl.append(f"成交以 {top} 為主")
     css = "../community/style.css"
     rows_recent = "".join(
         f'<tr><td>{d["y"] - 1911}/{d["m"]:02d}</td><td>{esc(d["floor"])}</td><td class="r">{d["ping"]}</td><td>{d["rooms"]}房{d["halls"]}廳{d["baths"]}衛</td>'
-        f'<td class="r">{d["total"]:,}{"*" if d["car"] else ""}</td><td class="r">{d["unit"] if d["unit"] else "—"}</td></tr>' for d in recent[:15])
+        f'<td class="r">{d["total"]:,}{"*" if d["car"] else ""}</td><td class="r">{(str(d["unit"]) + ("†" if d["est"] else "")) if d["unit"] else "—"}</td></tr>' for d in recent[:15])
     rows_room = "".join(
         f'<tr><td>{k}</td><td class="r">{len(v)}</td><td class="r">{med([d["unit"] for d in v if d["unit"]]) or "—"}</td>'
         f'<td class="r">{med([d["total"] for d in v]) or "—"}</td><td class="r">{med([d["ping"] for d in v]) or "—"}</td></tr>'
@@ -269,11 +285,11 @@ for c in comms:
     rows_floor = "".join(f'<tr><td>{k}</td><td class="r">{len(fb[k])}</td><td class="r">{med(fb[k])}</td></tr>' for k in ("低樓層", "中樓層", "高樓層") if fb.get(k))
     rows_near = "".join(
         f'<tr><td><a href="{esc(o["id"])}.html">{esc(o["n"])}</a></td><td class="r">{o["y"] if o.get("y") is not None else "—"}</td><td class="r">{o.get("h") or "—"}</td>'
-        f'<td class="r">{(stats_out.get(o["id"], {}).get("m12") or o.get("pr") or "—")}</td><td class="r">{round(dm)} m</td></tr>' for dm, o in near)
+        f'<td class="r">{(stats_out.get(o["id"], {}).get("mw") or o.get("pr") or "—")}</td><td class="r">{round(dm)} m</td></tr>' for dm, o in near)
     rows_life = "".join(
         f'<tr><td>{esc(cat)}</td><td>{esc(n)}</td><td class="r">{dm} m</td><td>{"步行約 " + str(max(1, round(dm / 80))) + " 分" if dm <= 1200 else "開車/騎車約 " + str(max(2, round(dm / 400))) + " 分"}</td>'
         f'<td><a href="https://www.google.com/maps/dir/?api=1&origin={pos[0]},{pos[1]}&destination={p["la"]},{p["lo"]}">路線</a></td></tr>' for cat, n, dm, p in life)
-    kf = (f'<div class="kf"><div><span>近一年成交單價中位數</span><b>{m12 if m12 else "—"}</b><small>萬/坪(不含車位),{len(U12)} 筆</small></div>'
+    kf = (f'<div class="kf"><div><span>{win}成交單價中位數</span><b>{mw if mw else "—"}</b><small>萬/坪(不含車位),{len(Uw)} 筆</small></div>'
           f'<div><span>近 10 筆單價區間</span><b>{(str(min(last10)) + "–" + str(max(last10))) if last10 else "—"}</b><small>萬/坪</small></div>'
           f'<div><span>與西屯區中位數相比</span><b>{("+" if prem and prem > 0 else "") + str(prem) + "%" if prem is not None else "—"}</b><small>西屯大樓華廈 {DIST_MED} 萬/坪</small></div>'
           f'<div><span>年增減</span><b>{("+" if yoy and yoy > 0 else "") + str(yoy) + "%" if yoy is not None else "—"}</b><small>近一年 vs 前一年</small></div></div>')
@@ -300,7 +316,7 @@ for c in comms:
 <section><h2>歷年成交單價</h2>{bar_chart(annual)}<h3>近三年每季走勢</h3>{line_chart(qs)}<p class="note">空心圓點代表該季成交少於 3 筆,參考性較低。</p></section>
 <section class="two"><div><h2>樓層別單價</h2>{('<table><tr><th>樓層</th><th class="r">筆數</th><th class="r">單價中位數</th></tr>' + rows_floor + '</table>') if rows_floor else '<p class="note">筆數不足。</p>'}</div>
 <div><h2>房型別行情</h2>{('<table><tr><th>房型</th><th class="r">筆數</th><th class="r">單價</th><th class="r">總價(萬)</th><th class="r">坪數</th></tr>' + rows_room + '</table>') if rows_room else '<p class="note">筆數不足。</p>'}</div></section>
-<section><h2>近期成交明細</h2>{('<div class="scroll"><table><tr><th>年月</th><th>樓層</th><th class="r">坪數</th><th>格局</th><th class="r">總價(萬)</th><th class="r">單價</th></tr>' + rows_recent + '</table></div><p class="note">坪數為扣除車位後的建物坪數;單價單位為萬/坪(不含車位);總價標 * 代表含車位。已排除親友、特殊關係等非一般交易。</p>') if rows_recent else '<p class="note">查無可比對的實價登錄成交紀錄。</p>'}</section>
+<section><h2>近期成交明細</h2>{('<div class="scroll"><table><tr><th>年月</th><th>樓層</th><th class="r">坪數</th><th>格局</th><th class="r">總價(萬)</th><th class="r">單價</th></tr>' + rows_recent + '</table></div><p class="note">坪數為扣除車位後的建物坪數;單價單位為萬/坪(不含車位);總價標 * 代表含車位;單價標 † 代表登記時未拆分車位價格,已用西屯區同類車位的成交中位數估算扣除。已排除親友、特殊關係等非一般交易。</p>') if rows_recent else '<p class="note">查無可比對的實價登錄成交紀錄。</p>'}</section>
 <section><h2>周邊社區比較</h2>{('<div class="scroll"><table><tr><th>社區</th><th class="r">屋齡</th><th class="r">戶數</th><th class="r">單價(萬/坪)</th><th class="r">距離</th></tr>' + rows_near + '</table></div>') if rows_near else '<p class="note">資料整理中。</p>'}</section>
 <section><h2>生活機能</h2>{('<div class="scroll"><table><tr><th>類別</th><th>最近地點</th><th class="r">直線距離</th><th>預估時間</th><th></th></tr>' + rows_life + '</table></div><p class="note">地點與距離依 OpenStreetMap 資料計算的直線距離,時間為估計值,實際以現場為準。</p>') if rows_life else '<p class="note">資料整理中。</p>'}</section>
 <section><h2>看屋檢查清單</h2><table class="check">
@@ -341,7 +357,7 @@ footer{border-top:1px solid #e2e6ea;margin-top:40px;padding:22px 0;font-size:14p
 @media(max-width:600px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.brand .note{display:none}table{font-size:14px}}''')
 json.dump({"latest": f"{latest[0]}-{latest[1]:02d}", "district_median": DIST_MED, "items": stats_out},
           open(P("data/community_stats.json"), "w", encoding="utf-8"), ensure_ascii=False)
-matched = sum(1 for v in stats_out.values() if v["n12"])
+matched = sum(1 for v in stats_out.values() if v["mw"])
 print("pages:", len(comms), "communities with past-year deals:", matched)
 for c in comms[:200]:
     s = stats_out[c["id"]]

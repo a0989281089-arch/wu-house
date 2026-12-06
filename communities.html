@@ -71,7 +71,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;color:var(
 <main class="wrap">
   <section class="intro">
     <h1>中科・西屯 社區行情地圖</h1>
-    <p>先帶你看中科商圈。整理西屯區成交最熱門的 200 個社區,包含逢甲、中科、國安一路、世貿、水湳和七期。點地圖上的圓點或下方清單,可以看屋齡、樓層、戶數、成交單價和目前在售物件數;點社區名稱可到信義官網看完整實價登錄。想看其他商圈,點上方的區域按鈕切換。</p>
+    <p>先帶你看中科商圈。整理西屯區成交最熱門的 200 個社區,包含逢甲、中科、國安一路、世貿、水湳和七期。點地圖上的圓點或下方清單,可以看屋齡、樓層、戶數、成交單價和目前在售物件數;點社區名稱可看該社區的實價登錄分析:近一年單價、歷年走勢、樓層房型行情、成交明細和生活機能。想看其他商圈,點上方的區域按鈕切換。</p>
     <div class="counts" id="counts"></div>
   </section>
 
@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;color:var(
   <div class="list" id="list"></div>
   <button class="btn" id="more" type="button" hidden>顯示更多社區</button>
 
-  <p class="note">資料來源:信義房屋官網西屯區社區資料(依成交熱度前 200 名),更新日期見下方。成交單價的統計期間每個社區不同(近三個月、近半年、近一年或近二年),已標示在價格下方;實際行情以實價登錄為準。地圖底圖 © OpenStreetMap 貢獻者,位置為依地址或路名推估,僅供參考。</p>
+  <p class="note">資料來源:社區名單與基本資料整理自信義房屋公開社區資料(依成交熱度前 200 名),成交行情來自內政部實價登錄,更新日期見下方。成交單價的統計期間每個社區不同(近三個月、近半年、近一年或近二年),已標示在價格下方;實際行情以實價登錄為準。地圖底圖 © OpenStreetMap 貢獻者,位置為依地址或路名推估,僅供參考。</p>
   <p class="note" id="upd"></p>
 </main>
 
@@ -127,9 +127,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,att
 layer=L.layerGroup().addTo(map);
 map.on('click',()=>map.scrollWheelZoom.enable());}
 else{document.getElementById('map').innerHTML='<p style="padding:20px">地圖暫時無法載入,請先使用下方清單。</p>'}
-const url=c=>'https://www.sinyi.com.tw/communitylist/communityinfo/'+encodeURIComponent(c.id);
+const url=c=>'community/'+encodeURIComponent(c.id)+'.html';
 const gmap=c=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台中市'+c.a.split(',')[0]+' '+c.n);
-const popup=c=>`<b>${esc(c.n)}</b><br>${esc(c.area)}・${c.y!=null?'屋齡 '+esc(c.y)+' 年・':''}${esc(c.ty)} ${esc(c.f)}<br>${c.pr?'<b style="color:#e6261f">'+esc(c.pr)+' 萬/坪</b>('+esc(c.per||'近期')+')<br>':''}在售 ${esc(c.s)} 筆${c.prec==='road'?'<br><span style="color:#888">位置為路段概略</span>':''}<br><a href="${esc(url(c))}" target="_blank" rel="noopener">信義官網社區頁</a>・<a href="${esc(gmap(c))}" target="_blank" rel="noopener">Google 地圖</a>`;
+const popup=c=>`<b>${esc(c.n)}</b><br>${esc(c.area)}・${c.y!=null?'屋齡 '+esc(c.y)+' 年・':''}${esc(c.ty)} ${esc(c.f)}<br>${c.pr?'<b style="color:#e6261f">'+esc(c.pr)+' 萬/坪</b>('+esc(c.per||'近期')+')<br>':''}在售 ${esc(c.s)} 筆${c.prec==='road'?'<br><span style="color:#888">位置為路段概略</span>':''}<br><a href="${esc(url(c))}">社區行情分析</a>・<a href="${esc(gmap(c))}" target="_blank" rel="noopener">Google 地圖</a>`;
 const chips=(el,list,cur,set)=>{el.innerHTML=list.map(x=>`<button type="button" aria-pressed="${x===cur}">${esc(x)}</button>`).join('');
   el.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{set(list[i]);shown=40;render()}))};
 function render(){
@@ -141,7 +141,7 @@ function render(){
   rows.sort(by);
   $('count').textContent=rows.length?`共 ${rows.length} 個社區`:'沒有符合條件的社區,換個條件試試看。';
   $('list').innerHTML=rows.slice(0,shown).map(c=>`<div class="row" data-id="${esc(c.id)}">
-    <div><h3><a href="${esc(url(c))}" target="_blank" rel="noopener">${esc(c.n)}</a><span class="tag" style="background:${COL[c.band]}">${esc(c.band)}</span><span class="tag" style="background:#111418">${esc(c.area)}</span></h3>
+    <div><h3><a href="${esc(url(c))}">${esc(c.n)}</a><span class="tag" style="background:${COL[c.band]}">${esc(c.band)}</span><span class="tag" style="background:#111418">${esc(c.area)}</span></h3>
     <div class="meta">${c.y!=null?'屋齡 '+esc(c.y)+' 年・':''}${esc(c.ty)} ${esc(c.f)}・${esc(c.h)} 戶</div>
     <div class="meta">${esc(c.a.split(',').slice(0,2).join('、'))}${c.lat?'':'(地圖位置查詢中)'}</div></div>
     <div class="price">${c.pr?`<b>${esc(c.pr)}</b> 萬/坪<small>${esc(c.per||'近期')}成交</small>`:'<small>近期無成交單價</small>'}<span class="sale">在售 ${esc(c.s)} 筆</span></div></div>`).join('');
