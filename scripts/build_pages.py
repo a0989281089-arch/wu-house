@@ -393,6 +393,10 @@ for c in comms:
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(name)} 社區行情分析|吳國禎 店經理</title>
 <meta name="description" content="{esc(name)}({esc(addr)})實價登錄行情:近一年成交單價、歷年走勢、樓層與房型單價、成交明細、生活機能。信義房屋中科店 吳國禎整理。">
+<link rel="canonical" href="https://wukuochen.tw/community/{cid}.html"><link rel="icon" href="/favicon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="吳國禎 店經理|信義房屋中科店">
+<meta property="og:title" content="{esc(name)} 社區行情分析|吳國禎 店經理"><meta property="og:description" content="{esc(name)}實價登錄行情{(f":{win}成交單價中位數 {mw} 萬/坪(共 {nw} 筆)") if nw >= 3 else ""},歷年走勢、樓層房型單價、成交明細與生活機能。">
+<meta property="og:url" content="https://wukuochen.tw/community/{cid}.html"><meta property="og:image" content="https://wukuochen.tw/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{css}"></head><body>
 <header><div class="wrap"><a class="brand" href="../"><img src="../logo.png" alt="信義房屋" width="120" height="28">吳國禎<span class="note">・店經理</span></a>
 <nav><a href="../#about">關於我</a><a href="../#listings">好案</a><a class="on" href="../communities.html">社區行情</a><a href="../#tools">試算工具</a><a href="../#contact">聯絡</a></nav>
@@ -452,6 +456,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;
 footer{border-top:1px solid #e2e6ea;margin-top:40px;padding:22px 0;font-size:14px;color:#56606b}
 @media(max-width:760px){.kf{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.info th{width:auto}}
 @media(max-width:600px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}.brand .note{display:none}table{font-size:14px}}''')
+# 網站地圖(給 Google 收錄)
+today = datetime.date.today().isoformat()
+urls = ["", "communities.html"] + [f"community/{c['id']}.html" for c in comms]
+open(P("sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"<url><loc>https://wukuochen.tw/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 json.dump({"latest": f"{latest[0]}-{latest[1]:02d}", "district_median": DIST_MED, "items": stats_out},
           open(P("data/community_stats.json"), "w", encoding="utf-8"), ensure_ascii=False)
 matched = sum(1 for v in stats_out.values() if v["mw"])
