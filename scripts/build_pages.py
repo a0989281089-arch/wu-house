@@ -111,8 +111,15 @@ def months_ago(d): return (latest[0] - d["y"]) * 12 + latest[1] - d["m"]
 
 # ---------- match deals to communities ----------
 cinfo = {}
+# 人工補充的門牌範圍(信義資料只有路名時使用),格式:{"社區id": ["福科路397-421", "永福路80-86"]}
+OVR = json.load(open(P("data/addr_override.json"), encoding="utf-8")) if os.path.exists(P("data/addr_override.json")) else {}
+GROUPS = OVR.pop("_groups", [])   # 人工指定:同一建案的不同分區
+def ovr_part(x):
+    m = re.match(r"(.+?(?:路|街|大道)(?:[一二三四五六七八九十]段)?)(?:(\d+)巷)?(\d+)-(\d+)$", x.strip())
+    return {"road": m.group(1), "lane": int(m.group(2)) if m.group(2) else None, "alley": None, "lo": int(m.group(3)), "hi": int(m.group(4))} if m else None
 for c in comms:
     parts = [p for p in (parse_addr(x) for x in c["a"].split(",")) if p]
+    if c["id"] in OVR: parts = [p for p in map(ovr_part, OVR[c["id"]]) if p]
     cinfo[c["id"]] = {"parts": parts, "floors": floors_of(c["f"]),
                       "comp": (NOW_Y - c["y"]) if isinstance(c.get("y"), (int, float)) else None,
                       "house": "透天" in (c.get("ty") or "")}
@@ -128,7 +135,8 @@ def score(c, d):
         if p["road"] != a["road"]: continue
         if p["lane"] is not None and a["lane"] != p["lane"]: continue
         if p["lo"] is not None and a["lo"] is not None:
-            gap = 0 if a["lo"] <= p["lo"] <= a["hi"] else min(abs(p["lo"] - a["lo"]), abs(p["lo"] - a["hi"]))
+            phi = p.get("hi") or p["lo"]
+            gap = 0 if a["lo"] <= phi and p["lo"] <= a["hi"] else min(abs(p["lo"] - a["hi"]), abs(phi - a["lo"]))
             if gap > 30: continue
             s = 10 - gap / 2
         else: s = 3
@@ -136,6 +144,8 @@ def score(c, d):
         best = s if best is None else max(best, s)
     return best
 by_comm = defaultdict(list)
+merged = defaultdict(set)
+cname = {c["id"]: c["n"] for c in comms}
 by_road = defaultdict(list)
 for c in comms:
     for p in cinfo[c["id"]]["parts"]: by_road[p["road"]].append(c)
@@ -143,7 +153,19 @@ for d in deals:
     cands = [(score(c, d), c["id"]) for c in by_road.get(d["addr"]["road"], [])]
     cands = sorted([x for x in cands if x[0] is not None], reverse=True)
     if not cands: continue
-    if len(cands) > 1 and cands[0][0] - cands[1][0] < 1: continue   # ambiguous: skip
+    if len(cands) > 1 and cands[0][0] - cands[1][0] < 1:
+        # 並列時,屋齡完全相同的只有一個 → 給它
+        tied = [cid for s_, cid in cands if cands[0][0] - s_ < 1]
+        exact = [cid for cid in tied if d["comp"] and cinfo[cid]["comp"] == d["comp"]]
+        if len(exact) == 1:
+            by_comm[exact[0]].append(d); continue
+        # 分不出是哪個社區:若並列的都是同一建案拆出的分區(名稱前 3 字相同,或列在 addr_override.json 的 _groups,如 俊國萬里日座/星座),就合併計算;否則略過
+        tied = [cid for s_, cid in cands if cands[0][0] - s_ < 1]
+        names = [cname[cid] for cid in tied]
+        if len(tied) <= 4 and (len({n[:3] for n in names}) == 1 or any(set(tied) <= set(g_) for g_ in GROUPS)):
+            for cid in tied:
+                by_comm[cid].append(d); merged[cid].update(t for t in tied if t != cid)
+        continue
     by_comm[cands[0][1]].append(d)
 
 # ---------- district baseline ----------
@@ -355,6 +377,7 @@ for c in comms:
         if sum(1 for _, v in annual if v) >= 2: trend += bar_chart(annual) + '<p class="note">每年的單價中位數;某年成交不到 3 筆時,數字參考性較低。</p>'
         if nq >= 2: trend += '<h3>近三年每季走勢</h3>' + line_chart(qs) + '<p class="note">空心圓點代表該季成交少於 3 筆,參考性較低;沒有成交的季度不畫點。</p>'
         trend += '</section>'
+    mnote = (f'<p class="note">ℹ️ 本社區與 {"、".join(f"<a href=\'{o}.html\'>{esc(cname[o])}</a>" for o in sorted(merged[cid]))} 屬同一建案，實價登錄門牌無法區分，成交資料合併計算。</p>' if merged.get(cid) else "")
     split = ""
     if rows_floor or rows_room:
         split = ('<section class="two"><div><h2>樓層別單價</h2>' + (('<table><tr><th>樓層</th><th class="r">筆數</th><th class="r">單價中位數</th></tr>' + rows_floor + '</table>') if rows_floor else '<p class="note">筆數不足。</p>') +
@@ -373,7 +396,7 @@ for c in comms:
 <h1>{esc(name)}</h1>
 <p class="sub">{esc(area)}・{esc(addr)}・資料統計至 {cut}</p>
 <p class="intro">我是信義房屋中科店店經理吳國禎。這頁用內政部實價登錄整理 {esc(name)} 的成交行情,讓你買賣前先看懂數字。想知道你家現在值多少,或想看這個社區的在售物件,直接 LINE 我。</p>
-{kf}
+{kf}{mnote}
 <section><h2>社區基本資料</h2><table class="info">
 <tr><th>建物類型</th><td>{esc(c.get("ty"))}</td><th>樓層</th><td>{esc(c.get("f"))}</td></tr>
 <tr><th>總戶數</th><td>{esc(c.get("h"))} 戶</td><th>屋齡</th><td>{(str(c["y"]) + " 年(約 " + str(comp_y) + " 年完工)") if comp_y else "—"}</td></tr>
