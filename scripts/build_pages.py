@@ -89,7 +89,7 @@ with open(P("data/lvr_xitun.csv"), encoding="utf-8") as f:
             if not (5 < unit < 300): unit = None
         comp = roc_date(r["建築完成年月"])
         deals.append({"ct": r["車位類別"].strip(), "cp": car_p, "main": main_a, "rawtotal": total, "est": False, "y": d[0], "m": d[1], "addr": ad, "type": r["建物型態"], "tf": cn_num(r["總樓層數"]),
-                      "floor": r["移轉層次"], "comp": comp[0] if comp else None, "rooms": int(fnum(r["建物現況格局-房"])),
+                      "floor": r["移轉層次"], "g1": "一層" in (r["移轉層次"] or "") and "三層" not in (r["移轉層次"] or ""), "comp": comp[0] if comp else None, "rooms": int(fnum(r["建物現況格局-房"])),
                       "halls": int(fnum(r["建物現況格局-廳"])), "baths": int(fnum(r["建物現況格局-衛"])),
                       "ping": round(main_a / PING, 1), "total": round(total / 1e4), "car": has_car,
                       "unit": round(unit, 1) if unit else None, "ok": not BAD_NOTE.search(r["備註"] or "")})
@@ -113,7 +113,9 @@ def months_ago(d): return (latest[0] - d["y"]) * 12 + latest[1] - d["m"]
 cinfo = {}
 # 人工補充的門牌範圍(信義資料只有路名時使用),格式:{"社區id": ["福科路397-421", "永福路80-86"]}
 OVR = json.load(open(P("data/addr_override.json"), encoding="utf-8")) if os.path.exists(P("data/addr_override.json")) else {}
-GROUPS = OVR.pop("_groups", [])   # 人工指定:同一建案的不同分區
+GROUPS = OVR.pop("_groups", []); TY = OVR.pop("_ty", {}); OVR.pop("_note", None)
+for c in comms:
+    if c["id"] in TY: c["ty"] = TY[c["id"]]   # 人工指定:同一建案的不同分區
 def ovr_part(x):
     m = re.match(r"(.+?(?:路|街|大道)(?:[一二三四五六七八九十]段)?)(?:(\d+)巷)?(\d+)-(\d+)$", x.strip())
     return {"road": m.group(1), "lane": int(m.group(2)) if m.group(2) else None, "alley": None, "lo": int(m.group(3)), "hi": int(m.group(4))} if m else None
@@ -262,8 +264,11 @@ def windows(D):
     return next(((w, u) for w, u in W if len(u) >= 3), W[-1])
 
 # 先算每個社區自己的統計,之後才能找「周邊同屋齡社區」當參考
+def no1f(c, D):
+    """大樓/華廈社區:一樓(多為店面)單價偏高,不列入統計;透天、店面社區與整棟交易不受影響。"""
+    return D if re.search("透天|店面", c.get("ty") or "") else [d for d in D if not d["g1"]]
 for c in comms:
-    D = [d for d in by_comm.get(c["id"], []) if d["ok"]]
+    D = no1f(c, [d for d in by_comm.get(c["id"], []) if d["ok"]])
     win, Uw = windows(D)
     stats_out[c["id"]] = {"mw": med([d["unit"] for d in Uw]), "nw": len(Uw), "win": win}
 
@@ -284,7 +289,8 @@ def peer_ref(c):
     return None
 
 for c in comms:
-    cid = c["id"]; D = [d for d in by_comm.get(cid, []) if d["ok"]]
+    cid = c["id"]; D_all = [d for d in by_comm.get(cid, []) if d["ok"]]; D = no1f(c, D_all)
+    n1f = len(D_all) - len(D)
     U12 = [d for d in D if d["unit"] and months_ago(d) < 12]; U24 = [d for d in D if d["unit"] and 12 <= months_ago(d) < 24]
     m12, m24 = med([d["unit"] for d in U12]), med([d["unit"] for d in U24])
     U36 = [d for d in D if d["unit"] and months_ago(d) < 36]
@@ -293,8 +299,8 @@ for c in comms:
     peer = peer_ref(c) if nw < 3 else None
     yoy = round((m12 - m24) / m24 * 100, 1) if m12 and m24 and len(U12) >= 3 and len(U24) >= 3 else None
     prem = round((mw - DIST_MED) / DIST_MED * 100, 1) if mw and DIST_MED else None
-    recent = sorted(D, key=lambda d: (d["y"], d["m"]), reverse=True)
-    last10 = [d["unit"] for d in recent if d["unit"]][:10]
+    recent = sorted(D_all, key=lambda d: (d["y"], d["m"]), reverse=True)
+    last10 = [d["unit"] for d in recent if d["unit"] and d in D][:10]
     years = sorted({d["y"] for d in D if d["unit"]})[-8:]
     annual = [(f"{y}", med([d["unit"] for d in D if d["y"] == y and d["unit"]])) for y in years]
     qs = []
@@ -338,7 +344,7 @@ for c in comms:
         top = max(rb.items(), key=lambda kv: len(kv[1]))[0]; hl.append(f"成交以 {top} 為主")
     css = "../community/style.css"
     rows_recent = "".join(
-        f'<tr><td>{d["y"] - 1911}/{d["m"]:02d}</td><td>{esc(d["floor"])}</td><td class="r">{d["ping"]}</td><td>{d["rooms"]}房{d["halls"]}廳{d["baths"]}衛</td>'
+        f'<tr><td>{d["y"] - 1911}/{d["m"]:02d}</td><td>{esc(d["floor"])}{' <span class="tag">一樓・不列入統計</span>' if d in D_all and d not in D else ""}</td><td class="r">{d["ping"]}</td><td>{d["rooms"]}房{d["halls"]}廳{d["baths"]}衛</td>'
         f'<td class="r">{d["total"]:,}{"*" if d["car"] else ""}</td><td class="r">{(str(d["unit"]) + ("†" if d["est"] else "")) if d["unit"] else "—"}</td></tr>' for d in recent[:15])
     rows_room = "".join(
         f'<tr><td>{k}</td><td class="r">{len(v)}</td><td class="r">{med([d["unit"] for d in v if d["unit"]]) or "—"}{"<sup>△</sup>" if len(v) < 3 else ""}</td>'
@@ -405,7 +411,7 @@ for c in comms:
 <section><h2>社區亮點</h2><ul class="hl">{"".join(f"<li>{esc(x)}</li>" for x in hl) or "<li>資料整理中</li>"}</ul></section>
 {trend}
 {split}
-<section><h2>近期成交明細</h2>{f'<p class="note">本社區共 {len(recent)} 筆成交,逐筆列出比中位數更準。</p>' if 0 < len(recent) < 3 else ""}{('<div class="scroll"><table><tr><th>年月</th><th>樓層</th><th class="r">坪數</th><th>格局</th><th class="r">總價(萬)</th><th class="r">單價</th></tr>' + rows_recent + '</table></div><p class="note">坪數為扣除車位後的建物坪數;單價單位為萬/坪(不含車位);總價標 * 代表含車位;單價標 † 代表登記時未拆分車位價格,已用西屯區同類車位的成交中位數估算扣除。已排除親友、特殊關係等非一般交易。</p>') if rows_recent else f'<p class="note">近十年實價登錄查無可比對的成交紀錄。這類社區屋主多半自住、很少釋出,想了解目前行情或有沒有人在賣,<a href="{LINE}">直接 LINE 我</a>。</p>'}</section>
+<section><h2>近期成交明細</h2>{f'<p class="note">本社區共 {len(recent)} 筆成交,逐筆列出比中位數更準。</p>' if 0 < len(recent) < 3 else ""}{('<div class="scroll"><table><tr><th>年月</th><th>樓層</th><th class="r">坪數</th><th>格局</th><th class="r">總價(萬)</th><th class="r">單價</th></tr>' + rows_recent + '</table></div><p class="note">坪數為扣除車位後的建物坪數;單價單位為萬/坪(不含車位);總價標 * 代表含車位;單價標 † 代表登記時未拆分車位價格,已用西屯區同類車位的成交中位數估算扣除。已排除親友、特殊關係等非一般交易。{f"標「一樓」的交易多為店面或含騎樓,單價通常明顯偏高,列出供參考,但不列入上方中位數與圖表統計(共 {n1f} 筆)。" if n1f else ""}</p>') if rows_recent else f'<p class="note">近十年實價登錄查無可比對的成交紀錄。這類社區屋主多半自住、很少釋出,想了解目前行情或有沒有人在賣,<a href="{LINE}">直接 LINE 我</a>。</p>'}</section>
 <section><h2>周邊社區比較</h2>{('<div class="scroll"><table><tr><th>社區</th><th class="r">屋齡</th><th class="r">戶數</th><th class="r">單價(萬/坪)</th><th class="r">距離</th></tr>' + rows_near + '</table></div>') if rows_near else '<p class="note">資料整理中。</p>'}</section>
 <section><h2>生活機能</h2>{('<div class="scroll"><table><tr><th>類別</th><th>最近地點</th><th class="r">直線距離</th><th>預估時間</th><th></th></tr>' + rows_life + '</table></div><p class="note">地點與距離依 OpenStreetMap 資料計算的直線距離,時間為估計值,實際以現場為準。</p>') if rows_life else '<p class="note">資料整理中。</p>'}</section>
 <section><h2>看屋檢查清單</h2><table class="check">
@@ -438,7 +444,7 @@ h2{font-size:22px;margin:34px 0 12px}h3{font-size:17px;margin:18px 0 6px}
 .kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kf div{background:#111418;color:#fff;border-radius:16px;padding:14px 16px}
 .kf span{display:block;font-size:13px;opacity:.8}.kf b{display:block;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.2}.kf small{opacity:.75;font-size:12px}.kf b.t{font-size:clamp(18px,2.4vw,24px)}
 .kf a.ask{background:#06c755;color:#fff;border-radius:16px;padding:14px 16px;text-decoration:none}.kf a.ask span{display:block;font-size:13px}.kf a.ask b{display:block;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.2}.kf a.ask small{font-size:12px}
-sup{color:#e6261f;font-size:11px;margin-left:2px}
+sup{color:#e6261f;font-size:11px;margin-left:2px}.tag{display:inline-block;font-size:11px;background:#fff3cd;color:#8a5a00;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid #e2e6ea;text-align:left;vertical-align:top}th{background:#f3f5f7;font-weight:700}
 .r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}.info th{width:16%}.check td:first-child{font-weight:700;white-space:nowrap;width:22%}
 .hl li{margin:4px 0}.chart{width:100%;height:auto}.chart .v{font-size:13px;font-weight:700;fill:#111418}.chart .k{font-size:12px;fill:#56606b}
