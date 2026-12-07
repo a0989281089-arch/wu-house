@@ -258,11 +258,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 </style>
 <section class="band" id="listings"><div class="wrap">
   <h2><i style="--c:var(--red)"></i>最新好案</h2>
-  <h3 style="font-size:20px;margin-top:22px">店長精選</h3>
-  <div class="feat" id="feat"></div>
-  <p class="note">價格與銷售狀態可能隨時變動,以信義房屋官網為準。坪數為登記面積。資料更新:2026 年 12 月 5 日。</p>
-
-  <h3 style="font-size:20px;margin-top:34px">逢甲・中科・水湳 信義在售住宅</h3>
+  <h3 style="font-size:20px;margin-top:22px">逢甲・中科・水湳 信義在售住宅</h3>
   <p class="lead" style="margin-top:4px">信義房屋在逢甲、中科、國安一路、世貿、水湳銷售中的住宅,每週自動更新。這些物件我都能帶看和服務,可以依區域和房型篩選,按「看詳情」到信義官網看更多照片和 3D 賞屋,按「LINE 問這間」直接問我。</p>
   <div class="filters">
     <div class="chips" id="fArea" role="group" aria-label="區域"></div>
@@ -585,18 +581,7 @@ const copy=async(text,btn)=>{
 };
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(texts[b.dataset.copy]+'\n\n想請吳店長幫我看一下,謝謝!',b)));
 
-const listings=[
-  {title:'賠售市政新銳 A05 棟 3F',url:'https://www.sinyi.com.tw/buy/house/3188NL',tags:['降價','預售'],price:1898,was:2076,
-   spec:[['位置','西屯區 河南路四段'],['坪數','35.24 坪(主+附 17.69 坪)'],['格局','1 房 1 廳 1 衛'],['樓層','3 樓 / 35 樓'],['屋齡','預售'],['車位','坡道平面 1 位(含在總價)']]}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('feat').innerHTML=listings.map(l=>`<a class="card" href="${esc(l.url)}">
-  <img class="fimg" src="https://res.sinyi.com.tw/buy/${esc((l.url.match(/house\/([^/?#]+)/)||[])[1]||'')}/smallimg/A.JPG" alt="" loading="lazy" onerror="this.remove()">
-  <div class="tags">${l.tags.map((t,i)=>`<span class="${i?'g':''}">${esc(t)}</span>`).join('')}</div>
-  <h4>${esc(l.title)}</h4>
-  <div class="price"><b>${l.price.toLocaleString('zh-TW')} 萬</b>${l.was?`<s>原 ${l.was.toLocaleString('zh-TW')} 萬</s>`:''}</div>
-  <dl class="spec">${l.spec.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-  <em>到信義官網看照片和 3D 賞屋 →</em></a>`).join('');
 
 let all=[],fa='全部',ft='全部';
 const AREAS=['全部','逢甲','中科','國安一路','世貿','水湳'],TYPES=['全部','套房・一房','兩房','三房','四房以上','透天別墅'];const PAGE=matchMedia('(max-width:600px)').matches?12:24;let shown=PAGE;
