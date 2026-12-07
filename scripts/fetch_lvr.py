@@ -1,4 +1,4 @@
-"""Download 內政部實價登錄 open data (台中市成屋買賣, b_lvr_land_a.csv) for recent seasons
+"""Download 內政部實價登錄 open data (台中市成屋買賣, b_lvr_land_a.csv) for the past 10 years
 and keep only 西屯區 building transactions. Output: data/lvr_xitun.csv"""
 import csv, io, sys, zipfile, urllib.request, datetime
 UA = {"User-Agent": "Mozilla/5.0 (wu-house community pages)"}
@@ -7,7 +7,7 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=180) as r:
         return r.read()
 today = datetime.date.today(); roc = today.year - 1911
-seasons = [f"{y}S{q}" for y in range(roc - 4, roc + 1) for q in range(1, 5)]
+seasons = [f"{y}S{q}" for y in range(roc - 9, roc + 1) for q in range(1, 5)]
 KEEP = ["鄉鎮市區","交易標的","土地位置建物門牌","交易年月日","移轉層次","總樓層數","建物型態","主要用途","建築完成年月",
         "建物移轉總面積平方公尺","建物現況格局-房","建物現況格局-廳","建物現況格局-衛","總價元","車位類別","車位移轉總面積平方公尺","車位總價元","備註","編號"]
 rows, seen = [], set()
