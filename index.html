@@ -194,14 +194,14 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
       <p class="who">適合:重視居住品質、看好長期發展的買方</p>
       <ul>
         <li>園區以約 67 公頃的中央生態公園為核心</li>
-        <li>綠美圖、台中國際會展中心已啟用;水湳轉運中心 2026 年 8 月啟用</li>
+        <li>綠美圖、台中國際會展中心已啟用;水湳轉運中心已於 2026 年 8 月啟用</li>
         <li>台中超巨蛋規劃落腳水湳;部分建設時程仍有變數</li>
       </ul>
     </article>
   </div>
   <div class="transit">
     <div class="dot" aria-hidden="true"></div>
-    <div><b>捷運藍線</b>:2026 年 8 月動工,沿台灣大道興建。高架段目標 2033–2034 年通車,市區地下段預計再晚約兩年。<br><span class="note">商圈資訊整理自公開報導,更新至 2026 年 12 月;建設時程以市府公告為準。</span></div>
+    <div><b>捷運藍線</b>:高架段已於 2026 年 8 月動工,沿台灣大道興建。高架段目標 2034 年左右通車,市區地下段預計再晚約兩年。<br><span class="note">商圈資訊整理自公開報導,更新至 2026 年 12 月;建設時程以市府公告為準。</span></div>
   </div>
 </div></section>
 
@@ -263,7 +263,7 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
   <div class="filters">
     <div class="chips" id="fArea" role="group" aria-label="區域"></div>
     <div class="chips" id="fType" role="group" aria-label="房型"></div>
-    <label class="sort">排序<select id="fSort"><option value="p">總價低到高</option><option value="pd">總價高到低</option><option value="s">坪數大到小</option></select></label>
+    <label class="sort">排序<select id="fSort"><option value="r">推薦優先</option><option value="p">總價低到高</option><option value="pd">總價高到低</option><option value="s">坪數大到小</option></select></label>
   </div>
   <p class="note" id="lCount" aria-live="polite">物件載入中…</p>
   <div class="mini" id="lGrid"></div>
@@ -482,7 +482,7 @@ form .full{grid-column:1/-1}
       <label>怎麼稱呼你<input id="f-name" required autocomplete="name"></label>
       <label>聯絡電話<input id="f-tel" type="tel" autocomplete="tel"></label>
       <label>需求<select id="f-need"><option>我要買房</option><option>我要賣房</option><option>我要換屋</option><option>我要投資</option><option>先問問看</option></select></label>
-      <label>區域<select id="f-area"><option>逢甲</option><option>中科</option><option>水湳</option><option>西屯其他區域</option><option>還沒決定</option></select></label>
+      <label>區域<select id="f-area"><option>逢甲</option><option>中科</option><option>國安一路</option><option>世貿</option><option>水湳</option><option>西屯其他區域</option><option>還沒決定</option></select></label>
       <label class="full">方便聯絡的時間<input id="f-time" placeholder="例如:平日晚上 7 點後"></label>
       <label class="full">其他想說的<textarea id="f-note" rows="3" placeholder="預算、坪數、房數、物件地址等"></textarea></label>
       <button class="btn dark full" type="submit">產生訊息</button>
@@ -591,7 +591,7 @@ const renderL=()=>{
   chips($('fArea'),AREAS,fa,x=>fa=x);chips($('fType'),TYPES.filter(t=>t==='全部'||all.some(i=>i.type===t)),ft,x=>ft=x);
   const s=$('fSort').value;
   const rows=all.filter(i=>(fa==='全部'||i.area===fa)&&(ft==='全部'||i.type===ft))
-    .sort((a,b)=>s==='pd'?b.price-a.price:s==='s'?b.ping-a.ping:a.price-b.price);
+    .sort((a,b)=>s==='r'?(rk(b)-rk(a))||a.price-b.price:s==='pd'?b.price-a.price:s==='s'?b.ping-a.ping:a.price-b.price);
   $('lCount').textContent=rows.length?`共 ${rows.length} 筆物件`:'這個條件目前沒有物件,換個條件看看,或 LINE 問我。';
   $('lMore').hidden=rows.length<=shown;
   $('lGrid').innerHTML=rows.slice(0,shown).map((i,k)=>{
@@ -607,6 +607,7 @@ const renderL=()=>{
   const cur=rows.slice(0,shown);
   $('lGrid').querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>askLine(cur[+b.dataset.q])));
 };
+const rk=i=>{const t=i.tg||[];return (t.some(x=>['降價','賠售','急售'].includes(x))?2:0)+(t.includes('店長推薦')?1:0)};
 const TL={'套房・一房':'套房精選','兩房':'兩房精選','三房':'三房精選','四房以上':'四房精選','透天別墅':'透天精選'};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
 const askLine=async i=>{
