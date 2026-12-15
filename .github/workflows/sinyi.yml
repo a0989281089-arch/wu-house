@@ -1,0 +1,26 @@
+name: 信義物件與社區資料
+on:
+  schedule:
+    - cron: "13 22 * * 0"   # 每週一 06:13(台灣時間)
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: sinyi-data, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch_sinyi.py
+      - name: 存檔並觸發座標查詢與社區分析頁
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add listings.json data/communities_raw.json data/meta.json
+          git commit -m "每週更新物件與社區資料" || echo "no changes"
+          git pull --rebase && git push
+          gh workflow run geocode.yml --ref main
+          gh workflow run community-pages.yml --ref main
