@@ -1,7 +1,22 @@
 {
-"updated": "2026-12-07",
+"updated": "2026-12-15",
 "source": "https://www.sinyi.com.tw/buy/list/Taichung-city/407-zip",
 "items": [
+{
+"t": "逢甲大學家長首選便宜套房",
+"road": "文華路",
+"area": "逢甲",
+"type": "套房・一房",
+"ty": "套房/大樓",
+"age": 31.2,
+"ping": 6.02,
+"layout": "1房1衛",
+"price": 169,
+"car": false,
+"url": "https://www.sinyi.com.tw/buy/house/4953GQ",
+"cm": "新連線",
+"tg": []
+},
 {
 "t": "瑞Ｋ陽台優質套房",
 "road": "福聯街",
@@ -33,36 +48,6 @@
 "tg": []
 },
 {
-"t": "青海路美套房Ａ",
-"road": "青海路二段",
-"area": "逢甲",
-"type": "套房・一房",
-"ty": "大樓",
-"age": 31.7,
-"ping": 9.74,
-"layout": "1房1衛",
-"price": 298,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/3401LS",
-"cm": null,
-"tg": []
-},
-{
-"t": "青海路美套房Ｂ",
-"road": "青海路二段",
-"area": "逢甲",
-"type": "套房・一房",
-"ty": "大樓",
-"age": 31.7,
-"ping": 9.74,
-"layout": "1房1衛",
-"price": 298,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/8662VW",
-"cm": null,
-"tg": []
-},
-{
 "t": "勇建通商近逢甲精美大套房",
 "road": "河南路二段",
 "area": "逢甲",
@@ -78,48 +63,18 @@
 "tg": []
 },
 {
-"t": "熊貓天下精品套房",
-"road": "西屯路二段",
-"area": "逢甲",
-"type": "套房・一房",
-"ty": "大樓",
-"age": 31.8,
-"ping": 10.97,
-"layout": "1房1廳1衛",
-"price": 432,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/7889MP",
-"cm": "熊貓天下",
-"tg": []
-},
-{
 "t": "攬翠山林｜世貿大一房美居",
 "road": "工業區一路",
 "area": "世貿",
 "type": "套房・一房",
 "ty": "大樓",
-"age": 33.3,
+"age": 33.4,
 "ping": 17.96,
 "layout": "1房1廳1衛",
 "price": 538,
 "car": false,
 "url": "https://www.sinyi.com.tw/buy/house/3805UZ",
 "cm": "攬翠山林",
-"tg": []
-},
-{
-"t": "甜價！中科近工業區三房",
-"road": "工業區三十八路",
-"area": "中科",
-"type": "三房",
-"ty": "華廈",
-"age": 35.1,
-"ping": 22.97,
-"layout": "3房2廳1衛",
-"price": 688,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/7183LN",
-"cm": null,
 "tg": []
 },
 {
@@ -138,19 +93,38 @@
 "tg": []
 },
 {
-"t": "誠售一手屋主瑞聯Ｆ區三房",
-"road": "福瑞街",
+"t": "西屯低總價溫馨三房雙衛浴",
+"road": "工業區一路",
+"area": "世貿",
+"type": "三房",
+"ty": "大樓",
+"age": 31.9,
+"ping": 32.7,
+"layout": "3房2廳2衛",
+"price": 830,
+"car": false,
+"url": "https://www.sinyi.com.tw/buy/house/4325LP",
+"cm": "十全御景",
+"tg": [
+"店長推薦"
+]
+},
+{
+"t": "中科雙陽台三房機上車位",
+"road": "福順路",
 "area": "中科",
 "type": "三房",
 "ty": "大樓",
-"age": 32.4,
-"ping": 30.75,
+"age": 32.2,
+"ping": 32.42,
 "layout": "3房2廳2衛",
-"price": 750,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/3063WY",
-"cm": "瑞聯天地F區",
-"tg": []
+"price": 855,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/6447CC",
+"cm": "瑞聯天地P區",
+"tg": [
+"店長推薦"
+]
 },
 {
 "t": "近逢甲至善｜靜巷美宅",
@@ -181,7 +155,7 @@
 "price": 858,
 "car": false,
 "url": "https://www.sinyi.com.tw/buy/house/0475YM",
-"cm": "楓格花園(翡翠座",
+"cm": "楓格花園(翡翠座)",
 "tg": [
 "店長推薦"
 ]
@@ -219,19 +193,36 @@
 ]
 },
 {
-"t": "大地子民ＩＩ●兩房幸福宅",
-"road": "櫻城三街",
-"area": "逢甲",
-"type": "兩房",
+"t": "中科精華地段千萬內大三房",
+"road": "福康路",
+"area": "中科",
+"type": "三房",
 "ty": "大樓",
-"age": 27.1,
-"ping": 25.36,
-"layout": "2房2廳1衛",
-"price": 898,
+"age": 34.0,
+"ping": 38.11,
+"layout": "3房2廳2衛",
+"price": 899,
 "car": false,
-"url": "https://www.sinyi.com.tw/buy/house/2380GB",
-"cm": "大地子民二期",
+"url": "https://www.sinyi.com.tw/buy/house/8459TM",
+"cm": "中港新都心Ⅰ",
 "tg": []
+},
+{
+"t": "中科超俗！近榮總東海四房",
+"road": "福瑞街",
+"area": "中科",
+"type": "四房以上",
+"ty": "大樓",
+"age": 32.0,
+"ping": 42.66,
+"layout": "4房2廳2衛",
+"price": 958,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/2013KH",
+"cm": "瑞聯天地B區",
+"tg": [
+"店長推薦"
+]
 },
 {
 "t": "宜居寬敞美兩房雙衛含車位",
@@ -249,12 +240,27 @@
 "tg": []
 },
 {
+"t": "大地風情稀有釋出兩大房",
+"road": "寶慶街",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 32.6,
+"ping": 30.48,
+"layout": "2房2廳1衛",
+"price": 968,
+"car": false,
+"url": "https://www.sinyi.com.tw/buy/house/6390RD",
+"cm": "大地風情",
+"tg": []
+},
+{
 "t": "降價！西屯帝王戶兩房車位",
 "road": "青海路二段",
 "area": "逢甲",
 "type": "兩房",
 "ty": "大樓",
-"age": 27.7,
+"age": 27.8,
 "ping": 30.03,
 "layout": "2房2廳1衛",
 "price": 988,
@@ -278,7 +284,9 @@
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/1064XW",
 "cm": null,
-"tg": []
+"tg": [
+"店長推薦"
+]
 },
 {
 "t": "近榮總三房下樓有公園",
@@ -341,21 +349,6 @@
 "tg": []
 },
 {
-"t": "西屯高樓２＋１房首購請看",
-"road": "至善路",
-"area": "逢甲",
-"type": "兩房",
-"ty": "大樓",
-"age": 28.5,
-"ping": 25.55,
-"layout": "2房2廳1衛1室",
-"price": 1038,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/7256CD",
-"cm": "中港假期",
-"tg": []
-},
-{
 "t": "國安國宅次頂樓溫馨大三房",
 "road": "國安一路",
 "area": "國安一路",
@@ -376,7 +369,7 @@
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 31.8,
+"age": 31.9,
 "ping": 32.21,
 "layout": "3房2廳2衛",
 "price": 1058,
@@ -391,7 +384,7 @@
 "area": "中科",
 "type": "兩房",
 "ty": "大樓",
-"age": 29.1,
+"age": 29.2,
 "ping": 33.97,
 "layout": "2房2廳1衛1室",
 "price": 1098,
@@ -408,28 +401,13 @@
 "area": "逢甲",
 "type": "套房・一房",
 "ty": "大樓",
-"age": 12.1,
+"age": 12.2,
 "ping": 28.7,
 "layout": "1房1廳1衛",
 "price": 1098,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/31152T",
 "cm": "昇揚INN12",
-"tg": []
-},
-{
-"t": "十二期低總價兩房裝潢戶",
-"road": "青海南街",
-"area": "逢甲",
-"type": "兩房",
-"ty": "大樓",
-"age": 5.1,
-"ping": 20.81,
-"layout": "2房2廳1衛",
-"price": 1098,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/5457VW",
-"cm": "親家7UP",
 "tg": []
 },
 {
@@ -450,18 +428,18 @@
 ]
 },
 {
-"t": "中科瑞Ｂ三房平車價格甜！",
-"road": "福瑞街",
-"area": "中科",
-"type": "三房",
+"t": "十二期低總價兩房裝潢戶",
+"road": "青海南街",
+"area": "逢甲",
+"type": "兩房",
 "ty": "大樓",
-"age": 31.9,
-"ping": 45.25,
-"layout": "3房2廳2衛",
-"price": 1108,
+"age": 5.1,
+"ping": 20.81,
+"layout": "2房2廳1衛",
+"price": 1098,
 "car": true,
-"url": "https://www.sinyi.com.tw/buy/house/0480JH",
-"cm": "瑞聯天地B區",
+"url": "https://www.sinyi.com.tw/buy/house/5457VW",
+"cm": "親家7UP",
 "tg": []
 },
 {
@@ -500,7 +478,7 @@
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 29.3,
+"age": 29.4,
 "ping": 36.37,
 "layout": "3房2廳2衛",
 "price": 1150,
@@ -528,33 +506,18 @@
 ]
 },
 {
-"t": "Ａ！公寓價買樓中樓＋車位",
-"road": "河南路二段",
-"area": "逢甲",
-"type": "四房以上",
-"ty": "大樓",
-"age": 32.7,
-"ping": 55.76,
-"layout": "5房2廳4衛",
-"price": 1198,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6383BQ",
-"cm": "新鳳凰城",
-"tg": []
-},
-{
-"t": "至善路！採光大３房有車位",
-"road": "至善路",
-"area": "逢甲",
+"t": "莎士比亞三房",
+"road": "福雅路",
+"area": "中科",
 "type": "三房",
 "ty": "大樓",
-"age": 31.3,
-"ping": 42.45,
+"age": 33.9,
+"ping": 44.52,
 "layout": "3房2廳2衛",
-"price": 1198,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/3395ZR",
-"cm": "壹號國道",
+"price": 1190,
+"car": false,
+"url": "https://www.sinyi.com.tw/buy/house/1439DU",
+"cm": "莎士比亞",
 "tg": []
 },
 {
@@ -609,27 +572,12 @@
 ]
 },
 {
-"t": "誠售１２期精裝大一房平車",
-"road": "青海南街",
-"area": "逢甲",
-"type": "套房・一房",
-"ty": "大樓",
-"age": 8.0,
-"ping": 29.77,
-"layout": "1房1廳1衛1室",
-"price": 1250,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/8758SR",
-"cm": "DUA逢甲",
-"tg": []
-},
-{
 "t": "中科大四房平車讚！",
 "road": "福瑞街",
 "area": "中科",
 "type": "四房以上",
 "ty": "大樓",
-"age": 31.9,
+"age": 32.0,
 "ping": 54.03,
 "layout": "4房2廳2衛",
 "price": 1258,
@@ -639,36 +587,6 @@
 "tg": [
 "店長推薦"
 ]
-},
-{
-"t": "逢甲熊貓天下三房車位",
-"road": "西屯路二段",
-"area": "逢甲",
-"type": "三房",
-"ty": "大樓",
-"age": 31.8,
-"ping": 33.59,
-"layout": "3房2廳2衛",
-"price": 1260,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6653CD",
-"cm": "熊貓天下",
-"tg": []
-},
-{
-"t": "至善國中３＋１房平面車位",
-"road": "逢甲路",
-"area": "逢甲",
-"type": "三房",
-"ty": "大樓",
-"age": 34.4,
-"ping": 47.77,
-"layout": "3房2廳2衛1室",
-"price": 1268,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/5947NT",
-"cm": "漢唐盛世",
-"tg": []
 },
 {
 "t": "逆天改命中科視野三房車位",
@@ -737,12 +655,29 @@
 ]
 },
 {
+"t": "新光大道邊間採光兩房平車",
+"road": "寶慶街",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 22.7,
+"ping": 31.22,
+"layout": "2房2廳1衛",
+"price": 1338,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/2571QW",
+"cm": "新光大道",
+"tg": [
+"店長推薦"
+]
+},
+{
 "t": "大降價！１２期兩房",
 "road": "黎明路三段",
 "area": "逢甲",
 "type": "兩房",
 "ty": "大樓",
-"age": 12.1,
+"age": 12.2,
 "ping": 27.18,
 "layout": "2房2廳1衛",
 "price": 1348,
@@ -759,7 +694,7 @@
 "area": "逢甲",
 "type": "兩房",
 "ty": "大樓",
-"age": 5.1,
+"age": 5.2,
 "ping": 29.43,
 "layout": "2房2廳1衛",
 "price": 1350,
@@ -769,12 +704,30 @@
 "tg": []
 },
 {
+"t": "誠售！大降價西屯兩房平車",
+"road": "青海南街",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 13.3,
+"ping": 40.47,
+"layout": "2房2廳2衛",
+"price": 1388,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/7476FW",
+"cm": "I時尚",
+"tg": [
+"降價",
+"店長推薦"
+]
+},
+{
 "t": "急！逢甲上安學區三房平車",
 "road": "至善路",
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 28.5,
+"age": 28.6,
 "ping": 34.72,
 "layout": "3房2廳2衛",
 "price": 1398,
@@ -842,7 +795,7 @@
 "area": "逢甲",
 "type": "兩房",
 "ty": "大樓",
-"age": 12.1,
+"age": 12.2,
 "ping": 31.67,
 "layout": "2房1廳1衛",
 "price": 1428,
@@ -852,21 +805,6 @@
 "tg": [
 "店長推薦"
 ]
-},
-{
-"t": "樂活城市稀有大２房車位",
-"road": "至善路",
-"area": "逢甲",
-"type": "兩房",
-"ty": "華廈",
-"age": 17.9,
-"ping": 36.3,
-"layout": "2房2廳1衛",
-"price": 1438,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6506KB",
-"cm": "樂活城市",
-"tg": []
 },
 {
 "t": "中科領袖特區邊間三房平車",
@@ -884,33 +822,50 @@
 "tg": []
 },
 {
-"t": "西屯中科新杜拜大兩房車位",
-"road": "國安一路",
-"area": "國安一路",
-"type": "兩房",
-"ty": "大樓",
-"age": 16.1,
-"ping": 33.9,
-"layout": "2房2廳1衛",
-"price": 1488,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/2150PC",
-"cm": "新杜拜",
-"tg": []
-},
-{
 "t": "昇揚２房平車面公園先看這",
 "road": "黎明路三段",
 "area": "逢甲",
 "type": "兩房",
 "ty": "大樓",
-"age": 12.1,
+"age": 12.2,
 "ping": 35.18,
 "layout": "2房2廳1衛",
 "price": 1498,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/8792VC",
 "cm": "昇揚INN12",
+"tg": [
+"店長推薦"
+]
+},
+{
+"t": "出價來談！近七期視野兩房",
+"road": "西屯路二段",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 14.1,
+"ping": 36.82,
+"layout": "2房2廳1衛",
+"price": 1498,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/6637CQ",
+"cm": "寓上逢甲",
+"tg": []
+},
+{
+"t": "美裝！達麗Ｊ１２兩房平車",
+"road": "福星北路",
+"area": "逢甲",
+"type": "兩房",
+"ty": "華廈",
+"age": 4.1,
+"ping": 31.23,
+"layout": "2房2廳1衛",
+"price": 1498,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/5678TC",
+"cm": "達麗J12",
 "tg": [
 "店長推薦"
 ]
@@ -931,35 +886,33 @@
 "tg": []
 },
 {
-"t": "美裝！達麗Ｊ１２兩房平車",
-"road": "福星北路",
-"area": "逢甲",
-"type": "兩房",
-"ty": "華廈",
-"age": 4.0,
-"ping": 31.23,
-"layout": "2房2廳1衛",
-"price": 1498,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/5678TC",
-"cm": "達麗J12",
-"tg": [
-"店長推薦"
-]
-},
-{
 "t": "逢甲公園高樓美四房",
 "road": "西屯路二段",
 "area": "逢甲",
 "type": "四房以上",
 "ty": "大樓",
-"age": 32.7,
+"age": 32.8,
 "ping": 45.54,
 "layout": "4房2廳2衛",
 "price": 1498,
 "car": false,
 "url": "https://www.sinyi.com.tw/buy/house/7710KF",
 "cm": "逢甲公園廣場A",
+"tg": []
+},
+{
+"t": "麗緻逢甲高樓２房平車",
+"road": "西屯路二段",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 15.8,
+"ping": 41.44,
+"layout": "2房2廳2衛",
+"price": 1500,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/5705SN",
+"cm": "麗致逢甲",
 "tg": []
 },
 {
@@ -978,27 +931,12 @@
 "tg": []
 },
 {
-"t": "逢甲高樓視野四房柱邊平車",
-"road": "西屯路二段",
-"area": "逢甲",
-"type": "四房以上",
-"ty": "大樓",
-"age": 32.4,
-"ping": 54.41,
-"layout": "4房2廳2衛1室",
-"price": 1568,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6427GR",
-"cm": "名流廣場",
-"tg": []
-},
-{
 "t": "遠雄寬寓裝潢戶兩房平車",
 "road": "逢大路",
 "area": "逢甲",
 "type": "兩房",
 "ty": "華廈",
-"age": 3.0,
+"age": 3.1,
 "ping": 28.75,
 "layout": "2房1廳1衛",
 "price": 1620,
@@ -1038,42 +976,12 @@
 "tg": []
 },
 {
-"t": "瑞聯Ｃ區四房平車",
-"road": "福強街",
-"area": "中科",
-"type": "四房以上",
-"ty": "大樓",
-"age": 32.0,
-"ping": 55.91,
-"layout": "4房2廳2衛",
-"price": 1658,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/5841HF",
-"cm": "瑞聯天地C區",
-"tg": []
-},
-{
-"t": "誠售！達麗晶漾兩房首選",
-"road": "青海路二段",
-"area": "逢甲",
-"type": "兩房",
-"ty": "大樓",
-"age": 9.4,
-"ping": 34.34,
-"layout": "2房2廳1衛",
-"price": 1688,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/8021CH",
-"cm": "達麗晶漾",
-"tg": []
-},
-{
 "t": "台中居易一樓走路到市場",
 "road": "西屯路三段",
 "area": "中科",
 "type": "四房以上",
 "ty": "大樓",
-"age": 33.0,
+"age": 33.1,
 "ping": 47.42,
 "layout": "4房2廳2衛",
 "price": 1690,
@@ -1081,23 +989,6 @@
 "url": "https://www.sinyi.com.tw/buy/house/46849M",
 "cm": "台中居易",
 "tg": []
-},
-{
-"t": "急售！西屯水湳三房平車",
-"road": "長安路二段",
-"area": "水湳",
-"type": "三房",
-"ty": "大樓",
-"age": 12.4,
-"ping": 48.23,
-"layout": "3房2廳2衛",
-"price": 1698,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6531HF",
-"cm": "寓上里安",
-"tg": [
-"急售"
-]
 },
 {
 "t": "中科雲世紀高樓兩房平車",
@@ -1111,9 +1002,26 @@
 "price": 1698,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/8455UQ",
-"cm": "雲世紀C區梵谷星",
+"cm": "雲世紀C區梵谷星空",
 "tg": [
 "店長推薦"
+]
+},
+{
+"t": "急售！西屯水湳三房平車",
+"road": "長安路二段",
+"area": "水湳",
+"type": "三房",
+"ty": "大樓",
+"age": 12.5,
+"ping": 48.23,
+"layout": "3房2廳2衛",
+"price": 1698,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/6531HF",
+"cm": "寓上里安",
+"tg": [
+"急售"
 ]
 },
 {
@@ -1122,16 +1030,29 @@
 "area": "國安一路",
 "type": "三房",
 "ty": "大樓",
-"age": 18.0,
+"age": 18.1,
 "ping": 41.97,
 "layout": "3房2廳2衛",
 "price": 1698,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/2396GH",
 "cm": "世紀凱悅",
-"tg": [
-"店長推薦"
-]
+"tg": []
+},
+{
+"t": "地中海高樓四房平車",
+"road": "青海路二段",
+"area": "逢甲",
+"type": "四房以上",
+"ty": "大樓",
+"age": 21.9,
+"ping": 47.96,
+"layout": "4房2廳2衛",
+"price": 1738,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/9191UH",
+"cm": "佳茂地中海",
+"tg": []
 },
 {
 "t": "福星道次頂樓視野兩房平車",
@@ -1151,27 +1072,12 @@
 ]
 },
 {
-"t": "專任富宇藍海帝國三房平車",
-"road": "國安一路",
-"area": "國安一路",
-"type": "三房",
-"ty": "大樓",
-"age": 19.3,
-"ping": 42.59,
-"layout": "3房2廳2衛",
-"price": 1758,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/8586MZ",
-"cm": "富宇藍海帝國",
-"tg": []
-},
-{
 "t": "大鵬新城美視野稀有釋出",
 "road": "逢大路",
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 21.4,
+"age": 21.5,
 "ping": 57.35,
 "layout": "3房2廳2衛",
 "price": 1780,
@@ -1181,6 +1087,21 @@
 "tg": [
 "店長推薦"
 ]
+},
+{
+"t": "一層兩戶西屯２房平面車位",
+"road": "青海路二段",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 6.5,
+"ping": 38.6,
+"layout": "2房2廳1衛",
+"price": 1788,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/3996JF",
+"cm": "MY勝美",
+"tg": []
 },
 {
 "t": "寓上逢甲三房平車可看屋",
@@ -1220,7 +1141,7 @@
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 21.5,
+"age": 21.6,
 "ping": 46.1,
 "layout": "3房2廳2衛",
 "price": 1998,
@@ -1258,7 +1179,7 @@
 "price": 1998,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/1525LJ",
-"cm": "雲世紀B區米勒拾",
+"cm": "雲世紀B區米勒拾穗",
 "tg": [
 "急售"
 ]
@@ -1296,21 +1217,6 @@
 "tg": []
 },
 {
-"t": "國聚之悅兩房次頂樓精裝戶",
-"road": "福科路",
-"area": "中科",
-"type": "兩房",
-"ty": "大樓",
-"age": 6.3,
-"ping": 37.98,
-"layout": "2房2廳1衛",
-"price": 2088,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/2136US",
-"cm": "國聚之悅",
-"tg": []
-},
-{
 "t": "誠售糖安居面學校三房平車",
 "road": "西屯路三段",
 "area": "中科",
@@ -1345,6 +1251,21 @@
 ]
 },
 {
+"t": "藍海帝國高樓四房平車",
+"road": "國安一路",
+"area": "國安一路",
+"type": "四房以上",
+"ty": "大樓",
+"age": 19.3,
+"ping": 56.94,
+"layout": "4房2廳2衛",
+"price": 2158,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/6144AR",
+"cm": "富宇藍海帝國",
+"tg": []
+},
+{
 "t": "太子Ｗ朝南兩房兩衛附平車",
 "road": "國安二路",
 "area": "國安一路",
@@ -1357,23 +1278,6 @@
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/7607GT",
 "cm": "太子W時代",
-"tg": [
-"店長推薦"
-]
-},
-{
-"t": "大面寬透天別墅◇可停２車",
-"road": "西屯路三段",
-"area": "中科",
-"type": "透天別墅",
-"ty": "透天",
-"age": 38.4,
-"ping": 39.97,
-"layout": "3房2廳3衛2室",
-"price": 2188,
-"car": false,
-"url": "https://www.sinyi.com.tw/buy/house/68626B",
-"cm": null,
 "tg": [
 "店長推薦"
 ]
@@ -1396,7 +1300,7 @@
 ]
 },
 {
-"t": "急售青海裝潢３房附平車",
+"t": "急～西屯質感３房附大平位",
 "road": "青海路二段",
 "area": "逢甲",
 "type": "三房",
@@ -1414,27 +1318,12 @@
 ]
 },
 {
-"t": "精銳ＦＵＮ未來２房",
-"road": "寶慶街",
-"area": "逢甲",
-"type": "兩房",
-"ty": "大樓",
-"age": 5.4,
-"ping": 39.58,
-"layout": "2房2廳1衛",
-"price": 2328,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/0764QL",
-"cm": "精銳FUN未來",
-"tg": []
-},
-{
 "t": "十二期高樓裝潢三房雙平車",
 "road": "青海南街",
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 5.1,
+"age": 5.2,
 "ping": 51.7,
 "layout": "3房2廳2衛",
 "price": 2368,
@@ -1527,21 +1416,6 @@
 ]
 },
 {
-"t": "親家中央公園２３Ａ",
-"road": "啟航二路",
-"area": "水湳",
-"type": "兩房",
-"ty": "大樓",
-"age": 0.5,
-"ping": 28.02,
-"layout": "2房1廳1衛",
-"price": 2580,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/7446VN",
-"cm": "親家中央公園",
-"tg": []
-},
-{
 "t": "國聚之赫★朝南採光平車",
 "road": "福順路",
 "area": "中科",
@@ -1589,12 +1463,46 @@
 "tg": []
 },
 {
+"t": "惠宇觀市政總裁首選尊榮戶",
+"road": "西屯路二段",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 7.5,
+"ping": 45.72,
+"layout": "2房2廳2衛",
+"price": 2598,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/4198SS",
+"cm": "惠宇觀市政",
+"tg": [
+"店長推薦"
+]
+},
+{
+"t": "泰御天鑄朝南三房平車可看",
+"road": "青海路二段",
+"area": "逢甲",
+"type": "三房",
+"ty": "大樓",
+"age": 0.9,
+"ping": 49.2,
+"layout": "3房2廳2衛",
+"price": 2668,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/5914JB",
+"cm": "泰御天鑄二期",
+"tg": [
+"店長推薦"
+]
+},
+{
 "t": "西屯匯綠意朝南視野帝王戶",
 "road": "櫻城一街",
 "area": "逢甲",
 "type": "三房",
 "ty": "大樓",
-"age": 2.0,
+"age": 2.1,
 "ping": 45.65,
 "layout": "3房2廳2衛",
 "price": 2758,
@@ -1611,7 +1519,7 @@
 "area": "國安一路",
 "type": "三房",
 "ty": "大樓",
-"age": 18.0,
+"age": 18.1,
 "ping": 68.42,
 "layout": "3房2廳3衛",
 "price": 2880,
@@ -1657,24 +1565,6 @@
 ]
 },
 {
-"t": "大降價３００萬★國聚之碩",
-"road": "中平路",
-"area": "水湳",
-"type": "三房",
-"ty": "大樓",
-"age": 2.3,
-"ping": 53.31,
-"layout": "3房2廳2衛",
-"price": 2980,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/76223K",
-"cm": "國聚之碩",
-"tg": [
-"降價",
-"店長推薦"
-]
-},
-{
 "t": "推！惠宇可觀三房平車",
 "road": "福順路",
 "area": "中科",
@@ -1687,6 +1577,23 @@
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/3856UP",
 "cm": "惠宇可觀",
+"tg": [
+"店長推薦"
+]
+},
+{
+"t": "觀市政朝南裝潢視野雙平車",
+"road": "西屯路二段",
+"area": "逢甲",
+"type": "兩房",
+"ty": "大樓",
+"age": 7.5,
+"ping": 68.07,
+"layout": "2房2廳2衛",
+"price": 3368,
+"car": true,
+"url": "https://www.sinyi.com.tw/buy/house/2428CH",
+"cm": "惠宇觀市政",
 "tg": [
 "店長推薦"
 ]
@@ -1724,38 +1631,6 @@
 "tg": [
 "店長推薦"
 ]
-},
-{
-"t": "觀市政朝南裝潢視野雙平車",
-"road": "西屯路二段",
-"area": "逢甲",
-"type": "兩房",
-"ty": "大樓",
-"age": 7.5,
-"ping": 68.07,
-"layout": "2房2廳2衛",
-"price": 3468,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/2428CH",
-"cm": "惠宇觀市政",
-"tg": [
-"店長推薦"
-]
-},
-{
-"t": "文華苑高樓裝潢露臺戶",
-"road": "西苑一街",
-"area": "逢甲",
-"type": "套房・一房",
-"ty": "大樓",
-"age": 12.0,
-"ping": 59.39,
-"layout": "1房2廳2衛",
-"price": 3480,
-"car": true,
-"url": "https://www.sinyi.com.tw/buy/house/6046MF",
-"cm": "文華苑",
-"tg": []
 },
 {
 "t": "稀有釋出敬業麗明品味名宅",
@@ -1814,13 +1689,13 @@
 "area": "水湳",
 "type": "三房",
 "ty": "大樓",
-"age": 0.4,
+"age": 0.5,
 "ping": 76.34,
 "layout": "3房2廳3衛",
 "price": 4380,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/2641MG",
-"cm": "雍悅一方",
+"cm": "雍悦一方",
 "tg": []
 },
 {
@@ -1829,13 +1704,13 @@
 "area": "中科",
 "type": "三房",
 "ty": "大樓",
-"age": 2.2,
+"age": 2.3,
 "ping": 74.22,
 "layout": "3房2廳2衛",
 "price": 4680,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/4078LU",
-"cm": "寶輝世紀莊園TH",
+"cm": "寶輝世紀莊園THEPARK",
 "tg": [
 "急售",
 "店長推薦"
@@ -1847,14 +1722,16 @@
 "area": "中科",
 "type": "三房",
 "ty": "大樓",
-"age": 2.2,
+"age": 2.3,
 "ping": 96.97,
 "layout": "3房2廳3衛",
 "price": 5980,
 "car": true,
 "url": "https://www.sinyi.com.tw/buy/house/5559XR",
 "cm": "寶輝國際莊園",
-"tg": []
+"tg": [
+"店長推薦"
+]
 }
 ]
 }
