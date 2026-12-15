@@ -1,0 +1,22 @@
+name: probe-sinyi
+on:
+  push:
+    branches: [probe-sinyi]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          curl -sSL -A "$UA" -H "Accept-Language: zh-TW" -o probe/list1.html -w "list1 %{http_code} %{size_download}\n" https://www.sinyi.com.tw/buy/list/Taichung-city/407-zip || true
+          curl -sSL -A "$UA" -H "Accept-Language: zh-TW" -o probe/list2.html -w "list2 %{http_code} %{size_download}\n" https://www.sinyi.com.tw/buy/list/Taichung-city/407-zip/2 || true
+          curl -sSL -A "$UA" -H "Accept-Language: zh-TW" -o probe/comm1.html -w "comm1 %{http_code} %{size_download}\n" https://www.sinyi.com.tw/communitylist/Taichung-city/407-zip/hotdeal-desc/index || true
+          curl -sSL -A "$UA" -H "Accept-Language: zh-TW" -o probe/comm2.html -w "comm2 %{http_code} %{size_download}\n" https://www.sinyi.com.tw/communitylist/Taichung-city/407-zip/hotdeal-desc/2 || true
+          ls -la probe
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -m "probe results" && git push
