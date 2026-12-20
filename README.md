@@ -12,7 +12,7 @@
 ### 不要修改或刪除的檔案(每週自動更新會用到)
 | 檔案/資料夾 | 用途 |
 |---|---|
-| `listings.json` | 在售物件資料,每週一早上自動從信義官網更新 |
+| `listings.json` | 在售物件資料,每週一 06:13 由 GitHub 自動流程(`.github/workflows/sinyi.yml` + `scripts/fetch_sinyi.py`)從信義官網更新 |
 | `data/` | 社區名單、座標、實價登錄資料 |
 | `community/` | 200 個社區行情頁,由程式自動產生(要改社區頁請改 `scripts/build_pages.py`,不要直接改 html) |
 | `scripts/` | 產生社區頁、下載實價登錄、查座標的程式 |
@@ -33,6 +33,10 @@
 - 地址:台中市西屯區福雅路 141 號(信義房屋 中科店)
 - 營業員證號:(105)登字第306740號(換發)
 - 徵才推薦碼:359856
+
+### 自動流程(都在 GitHub 上執行,不需要任何 AI)
+1. 每週一 06:13「信義物件與社區資料」:更新 listings.json、data/communities_raw.json
+2. 接著自動跑「社區座標查詢」與「社區分析頁」:更新座標、下載實價登錄、重新產生 community/*.html 和 sitemap.xml
 
 ### 怎麼上線
 改好的檔案 commit 到 `main` 分支,GitHub Pages 約 1~2 分鐘後自動更新 https://wukuochen.tw 。
